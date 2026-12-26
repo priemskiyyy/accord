@@ -1,0 +1,875 @@
+{
+ "format": 1,
+ "operations": {
+  "folders.create": {
+   "kind": "request",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "name": {
+       "shape": {
+        "kind": "checked",
+        "shape": {
+         "kind": "text",
+         "least": 1,
+         "most": 40,
+         "rules": []
+        },
+        "checks": [
+         "trim"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "output": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      },
+      "name": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      },
+      "revision": {
+       "shape": {
+        "kind": "number",
+        "least": null,
+        "most": null,
+        "step": 1
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "fails": {
+    "folderLimit": {
+     "read": {
+      "kind": "object",
+      "fields": {
+       "most": {
+        "shape": {
+         "kind": "number",
+         "least": null,
+         "most": null,
+         "step": 1
+        },
+        "isNeeded": true
+       }
+      },
+      "others": "dropped"
+     },
+     "sent": null
+    },
+    "signedOut": null,
+    "underWay": null,
+    "keyReused": null,
+    "limited": {
+     "read": {
+      "kind": "object",
+      "fields": {
+       "until": {
+        "shape": {
+         "kind": "text",
+         "least": 0,
+         "most": null,
+         "rules": [
+          "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+         ]
+        },
+        "isNeeded": true
+       }
+      },
+      "others": "dropped"
+     },
+     "sent": null
+    }
+   },
+   "sends": {
+    "once": {
+     "kind": "object",
+     "fields": {
+      "key": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    }
+   },
+   "isSafeTwice": true
+  },
+  "folders.delete": {
+   "kind": "request",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "output": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "fails": {
+    "signedOut": null,
+    "underWay": null,
+    "keyReused": null,
+    "folderNotFound": null
+   },
+   "sends": {
+    "once": {
+     "kind": "object",
+     "fields": {
+      "key": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    }
+   },
+   "isSafeTwice": true
+  },
+  "folders.get": {
+   "kind": "query",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "output": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      },
+      "name": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      },
+      "revision": {
+       "shape": {
+        "kind": "number",
+        "least": null,
+        "most": null,
+        "step": 1
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "fails": {
+    "signedOut": null,
+    "folderNotFound": null
+   },
+   "sends": {},
+   "isSafeTwice": true
+  },
+  "folders.list": {
+   "kind": "query",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {},
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "output": {
+    "read": {
+     "kind": "list",
+     "item": {
+      "kind": "object",
+      "fields": {
+       "id": {
+        "shape": {
+         "kind": "text",
+         "least": 0,
+         "most": null,
+         "rules": [
+          "^folder_.*"
+         ]
+        },
+        "isNeeded": true
+       },
+       "name": {
+        "shape": {
+         "kind": "text",
+         "least": 0,
+         "most": null,
+         "rules": []
+        },
+        "isNeeded": true
+       },
+       "revision": {
+        "shape": {
+         "kind": "number",
+         "least": null,
+         "most": null,
+         "step": 1
+        },
+        "isNeeded": true
+       }
+      },
+      "others": "dropped"
+     },
+     "least": 0,
+     "most": null
+    },
+    "sent": null
+   },
+   "fails": {
+    "signedOut": null,
+    "outdated": {
+     "read": {
+      "kind": "object",
+      "fields": {
+       "least": {
+        "shape": {
+         "kind": "text",
+         "least": 0,
+         "most": null,
+         "rules": []
+        },
+        "isNeeded": true
+       }
+      },
+      "others": "dropped"
+     },
+     "sent": null
+    },
+    "tookTooLong": null
+   },
+   "sends": {
+    "version": {
+     "kind": "object",
+     "fields": {
+      "app": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    }
+   },
+   "isSafeTwice": true
+  },
+  "folders.quotes.add": {
+   "kind": "request",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      },
+      "text": {
+       "shape": {
+        "kind": "text",
+        "least": 1,
+        "most": 200,
+        "rules": []
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "output": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      },
+      "text": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      },
+      "mood": {
+       "shape": {
+        "kind": "either",
+        "shapes": [
+         {
+          "kind": "value",
+          "value": "calm"
+         },
+         {
+          "kind": "value",
+          "value": "brave"
+         },
+         {
+          "kind": "text",
+          "least": 0,
+          "most": null,
+          "rules": []
+         }
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      },
+      "text": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      },
+      "mood": {
+       "shape": {
+        "kind": "either",
+        "shapes": [
+         {
+          "kind": "value",
+          "value": "calm"
+         },
+         {
+          "kind": "value",
+          "value": "brave"
+         },
+         {
+          "kind": "value",
+          "value": "unknown"
+         }
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    }
+   },
+   "fails": {
+    "signedOut": null,
+    "folderNotFound": null,
+    "underWay": null,
+    "keyReused": null
+   },
+   "sends": {
+    "once": {
+     "kind": "object",
+     "fields": {
+      "key": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    }
+   },
+   "isSafeTwice": true
+  },
+  "folders.quotes.list": {
+   "kind": "query",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      },
+      "cursor": {
+       "shape": {
+        "kind": "either",
+        "shapes": [
+         {
+          "kind": "text",
+          "least": 0,
+          "most": null,
+          "rules": []
+         },
+         {
+          "kind": "value",
+          "value": null
+         }
+        ]
+       },
+       "isNeeded": false
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      },
+      "cursor": {
+       "shape": {
+        "kind": "either",
+        "shapes": [
+         {
+          "kind": "text",
+          "least": 0,
+          "most": null,
+          "rules": []
+         },
+         {
+          "kind": "value",
+          "value": null
+         }
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    }
+   },
+   "output": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "items": {
+       "shape": {
+        "kind": "list",
+        "item": {
+         "kind": "object",
+         "fields": {
+          "id": {
+           "shape": {
+            "kind": "text",
+            "least": 0,
+            "most": null,
+            "rules": []
+           },
+           "isNeeded": true
+          },
+          "text": {
+           "shape": {
+            "kind": "text",
+            "least": 0,
+            "most": null,
+            "rules": []
+           },
+           "isNeeded": true
+          },
+          "mood": {
+           "shape": {
+            "kind": "either",
+            "shapes": [
+             {
+              "kind": "value",
+              "value": "calm"
+             },
+             {
+              "kind": "value",
+              "value": "brave"
+             },
+             {
+              "kind": "text",
+              "least": 0,
+              "most": null,
+              "rules": []
+             }
+            ]
+           },
+           "isNeeded": true
+          }
+         },
+         "others": "dropped"
+        },
+        "least": 0,
+        "most": null
+       },
+       "isNeeded": true
+      },
+      "next": {
+       "shape": {
+        "kind": "either",
+        "shapes": [
+         {
+          "kind": "text",
+          "least": 0,
+          "most": null,
+          "rules": []
+         },
+         {
+          "kind": "value",
+          "value": null
+         }
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": {
+     "kind": "object",
+     "fields": {
+      "items": {
+       "shape": {
+        "kind": "list",
+        "item": {
+         "kind": "object",
+         "fields": {
+          "id": {
+           "shape": {
+            "kind": "text",
+            "least": 0,
+            "most": null,
+            "rules": []
+           },
+           "isNeeded": true
+          },
+          "text": {
+           "shape": {
+            "kind": "text",
+            "least": 0,
+            "most": null,
+            "rules": []
+           },
+           "isNeeded": true
+          },
+          "mood": {
+           "shape": {
+            "kind": "either",
+            "shapes": [
+             {
+              "kind": "value",
+              "value": "calm"
+             },
+             {
+              "kind": "value",
+              "value": "brave"
+             },
+             {
+              "kind": "value",
+              "value": "unknown"
+             }
+            ]
+           },
+           "isNeeded": true
+          }
+         },
+         "others": "dropped"
+        },
+        "least": 0,
+        "most": null
+       },
+       "isNeeded": true
+      },
+      "next": {
+       "shape": {
+        "kind": "either",
+        "shapes": [
+         {
+          "kind": "text",
+          "least": 0,
+          "most": null,
+          "rules": []
+         },
+         {
+          "kind": "value",
+          "value": null
+         }
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    }
+   },
+   "fails": {
+    "signedOut": null,
+    "folderNotFound": null
+   },
+   "sends": {},
+   "isSafeTwice": true
+  },
+  "folders.rename": {
+   "kind": "request",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      },
+      "name": {
+       "shape": {
+        "kind": "checked",
+        "shape": {
+         "kind": "text",
+         "least": 1,
+         "most": 40,
+         "rules": []
+        },
+        "checks": [
+         "trim"
+        ]
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "output": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "id": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": [
+         "^folder_.*"
+        ]
+       },
+       "isNeeded": true
+      },
+      "name": {
+       "shape": {
+        "kind": "text",
+        "least": 0,
+        "most": null,
+        "rules": []
+       },
+       "isNeeded": true
+      },
+      "revision": {
+       "shape": {
+        "kind": "number",
+        "least": null,
+        "most": null,
+        "step": 1
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "fails": {
+    "signedOut": null,
+    "folderNotFound": null
+   },
+   "sends": {},
+   "isSafeTwice": true
+  },
+  "widget.get": {
+   "kind": "query",
+   "input": {
+    "read": {
+     "kind": "object",
+     "fields": {},
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "output": {
+    "read": {
+     "kind": "object",
+     "fields": {
+      "folders": {
+       "shape": {
+        "kind": "number",
+        "least": null,
+        "most": null,
+        "step": 1
+       },
+       "isNeeded": true
+      },
+      "quotes": {
+       "shape": {
+        "kind": "number",
+        "least": null,
+        "most": null,
+        "step": 1
+       },
+       "isNeeded": true
+      }
+     },
+     "others": "dropped"
+    },
+    "sent": null
+   },
+   "fails": {
+    "signedOut": null
+   },
+   "sends": {},
+   "isSafeTwice": true
+  }
+ }
+}
