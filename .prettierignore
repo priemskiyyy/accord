@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+dist
+node_modules
+coverage
+.idea
+.artifacts
+docs/.vitepress/cache
+docs/.vitepress/dist
+
+# Made by the command, which writes them as Prettier would leave them alone.
+examples/*/src/api
+accord.lock.json
