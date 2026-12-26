@@ -1,0 +1,59 @@
+{
+  "name": "@priemskiyyy/accord-cli",
+  "version": "0.1.0",
+  "description": "Accord's command: writes the tree, the hooks, OpenAPI and a page for agents, and says what would break an app that is out there.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/accord.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/accord/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/accord#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "accord": "./bin/accord.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/accord": ">=0.1.0 <0.2",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@priemskiyyy/accord": "workspace:*"
+  },
+  "keywords": [
+    "accord",
+    "breaking-changes",
+    "cli",
+    "codegen",
+    "openapi"
+  ]
+}
