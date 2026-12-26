@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1.5rem;
+}
+
+header,
+form,
+li {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+header {
+  justify-content: space-between;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  border-bottom: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+  padding: 0.5rem 0;
+}
+
+li > :first-child,
+input {
+  flex: 1;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+
+[role="alert"] {
+  color: light-dark(#a11, #f88);
+}
