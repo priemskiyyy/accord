@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/accord-d1",
+  "version": "0.1.0",
+  "description": "Accord's `once` and `limit` on Cloudflare D1, in the same batch as your work.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/accord.git",
+    "directory": "packages/d1"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/accord/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/accord#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/accord": ">=0.1.0 <0.2",
+    "@priemskiyyy/d1": ">=0.1.0 <1"
+  },
+  "devDependencies": {
+    "@priemskiyyy/accord": "workspace:*",
+    "@priemskiyyy/d1": "workspace:*",
+    "miniflare": "5.20261217.1"
+  },
+  "keywords": [
+    "accord",
+    "cloudflare",
+    "d1",
+    "idempotency",
+    "rate-limit"
+  ]
+}
