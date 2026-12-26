@@ -1,0 +1,317 @@
+src/contracts/client.contracts.ts
+  nobody has said what happens at the limit
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<{ status: "folderLimit"; } & { most: number; }>' has no call signatures.
+  there is a value only when it went well
+    TS2339 Property 'value' does not exist on type 'Said<Operation<"request", ZodObject<{ name: ZodString; }, $strip>, Zo ... ure<"limited", ZodObject<{ until: ZodISODateTime; }, $strip>>], null, null, "signedIn", "once", Kind, false>], false>>'.
+      Property 'value' does not exist on type '{ status: "stopped"; why: "offline"; code: null; }'.
+  the name is missing
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ name: string; }'.
+      Property 'name' is missing in type '{}' but required in type '{ name: string; }'.
+  a folder has no colour
+    TS2353 Object literal may only specify known properties, and 'color' does not exist in type '{ name: string; }'.
+  it is a folder of operations and none itself
+    TS2345 Argument of type 'RefsOf<{ list: Operation<"query", ZodObject<{}, $strip>, ZodArray<ZodObject<{ id: ZodString; ... p>, null, "signedIn", never, "request", false>], false>; }; }>' is not assignable to parameter of type 'Ref<Operation>'.
+      Type 'RefsOf<{ list: Operation<"query", ZodObject<{}, $strip>, ZodArray<ZodObject<{ id: ZodString; name: ZodSt ... ever, "request", false>], false>; }; }>' is missing the following properties from type 'Ref<Operation>': path, operation
+  the id is missing
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ id: string; }'.
+      Property 'id' is missing in type '{}' but required in type '{ id: string; }'.
+  where the next part begins is not the business of an app
+    TS2353 Object literal may only specify known properties, and 'cursor' does not exist in type 'Flat<Omit<Flat<Same<Fla ... sor?: string | null | undefined; }>, Pick<Flat<{ id: string; } & { cursor: string | null; }>, "cursor">>>>, "cursor">>'.
+  `signedOut` is registered, and nobody answers it
+    TS2345 Argument of type '{ url: string; }' is not assignable to parameter of type 'ClientOptions<{ folders: { list: O ... rip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>'.
+      Property 'refused' is missing in type '{ url: string; }' but required in type '{ refused: RefusedAnswers<{ fol ... >, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>; }'.
+  there is no such guard in this contract
+    TS2561 Object literal may only specify known properties, but 'plann' does not exist in type 'ClientGuards<{ folders:  ... ull, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>'. Did you mean to write 'plan'?
+  this guard never says that
+    TS2322 Type '() => { status: "limited"; }' is not assignable to type 'Ask<Guard<"plan", "pro", [Failure<"planNeeded", ZodObject<{ plan: ZodString; }, $strip>>], null, null, "signedIn", never, Kind, false>>'.
+      Type '"limited"' is not assignable to type '"planNeeded"'.
+  nothing in this contract says it
+    TS2322 Type '() => void' is not assignable to type 'Hint<"Nothing in this contract says \"signedOut\". Take it out of `interface Register`">'.
+  the server reads what `version` hears, and the app does not say it
+    TS2322 Type '{ door: { send: () => { id: string; }; }; }' is not assignable to type 'ClientGuards<{ get: Operation<"q ...  least: ZodString; }, $strip>>], ZodObject<{ app: ZodString; }, $strip>, null, never, never, Kind, false>], false>; }>'.
+      Property 'version' is missing in type '{ door: { send: () => { id: string; }; }; }' but required in type '{ ve ... g; }>; ask?: Ask<Guard<"door", null, [], ZodObject<{ id: ZodString; }, $strip>, null, never, never, Kind, true>>; }; }'.
+  it may still be loading
+    TS2339 Property 'value' does not exist on type 'Asked<Operation<"query", ZodObject<{ id: ZodString; }, $strip>, ZodOb ... ilure<"folderNotFound", null>], null, ZodObject<{ id: ZodString; }, $strip>, "signedIn", never, Kind, false>], false>>'.
+      Property 'value' does not exist on type '{ status: "stopped"; why: "offline"; code: null; } & { again: () => Promise<void>; }'.
+  the id is missing
+    TS2345 Argument of type '{ name: string; }' is not assignable to parameter of type '{ id: string; name: string; }'.
+      Property 'id' is missing in type '{ name: string; }' but required in type '{ id: string; name: string; }'.
+  a folder is no number of folders
+    TS1360 Type 'Ref<Operation<"query", ZodObject<{ id: ZodString; }, $strip>, ZodObject<{ id: ZodString; name: ZodString ... }, $strip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>>'.
+      Type '{ id: ZodString; name: ZodString; revision: ZodNumber; }' is missing the following properties from type '{ folders: ZodNumber; quotes: ZodNumber; }': folders, quotes
+  a request is no query: each look at it would delete once more
+    TS2345 Argument of type 'Ref<Operation<"request", ZodObject<{ id: ZodString; }, $strip>, ZodObject<{ id: ZodString; } ... odString; }, $strip>, "signedIn", never, Kind, false>], false>>' is not assignable to parameter of type 'Ref<AnyQuery>'.
+      Type '"request"' is not assignable to type '"query"'.
+  a long list comes in parts
+    TS2345 Argument of type 'Ref<Operation<"query", PagesInput<ZodObject<{ id: ZodString; }, $strip>>, PagesOutput<ZodObj ... ZodString; }, $strip>, "signedIn", never, Kind, false>], true>>' is not assignable to parameter of type 'Ref<AnyQuery>'.
+      Type 'true' is not assignable to type 'false'.
+  this list comes whole
+    TS2345 Argument of type 'Ref<Operation<"query", ZodObject<{}, $strip>, ZodArray<ZodObject<{ id: ZodString; name: ZodS ... g", null>], null, null, never, never, "query", false>], false>>' is not assignable to parameter of type 'Ref<AnyPages>'.
+      Type 'false' is not assignable to type 'true'.
+  a request is no query
+    TS2345 Argument of type 'Ref<Operation<"request", ZodObject<{ id: ZodString; }, $strip>, ZodObject<{ id: ZodString; } ... odString; }, $strip>, "signedIn", never, Kind, false>], false>>' is not assignable to parameter of type 'Ref<AnyQuery>'.
+      Type '"request"' is not assignable to type '"query"'.
+  a long list comes in parts
+    TS2345 Argument of type 'Ref<Operation<"query", PagesInput<ZodObject<{ id: ZodString; }, $strip>>, PagesOutput<ZodObj ... ZodString; }, $strip>, "signedIn", never, Kind, false>], true>>' is not assignable to parameter of type 'Ref<AnyQuery>'.
+      Type 'true' is not assignable to type 'false'.
+  this list comes whole
+    TS2345 Argument of type 'Ref<Operation<"query", ZodObject<{}, $strip>, ZodArray<ZodObject<{ id: ZodString; name: ZodS ... g", null>], null, null, never, never, "query", false>], false>>' is not assignable to parameter of type 'Ref<AnyPages>'.
+      Type 'false' is not assignable to type 'true'.
+  a query changes nothing
+    TS2345 Argument of type 'Ref<Operation<"query", ZodObject<{}, $strip>, ZodArray<ZodObject<{ id: ZodString; name: ZodS ... , null>], null, null, never, never, "query", false>], false>>' is not assignable to parameter of type 'Ref<AnyRequest>'.
+      Type '"query"' is not assignable to type '"request"'.
+  a cache that does not know whose it is shows one person what another one has left
+    TS2345 Argument of type '{ url: string; refused: { signedOut: () => void; }; cache: { begin: () => () => void; heard: ... rip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>'.
+      Property 'who' is missing in type '{ url: string; refused: { signedOut: () => void; }; cache: { begin: () => () => void; heard: () => void; }; }' but required in type '{ who: Who; cache: ClientCache | null; }'.
+src/contracts/definition.contracts.ts
+  nobody is asked who comes in
+    TS2322 Type '[]' is not assignable to type '[] & Hint<"Say who may come in first: a door, or `anyone`">'.
+      Property '[hint]' is missing in type '[]' but required in type 'Hint<"Say who may come in first: a door, or `anyone`">'.
+  `plan` is no door
+    TS2322 Type '[Guard<"plan", "pro", [Failure<"planNeeded", ZodObject<{ plan: ZodString; }, $strip>>], null, null, "sig ... ull, null, "signedIn", never, Kind, false>] & Hint<"Say who may come in first: a door, or `anyone`. \"plan\" is none">'.
+      Property '[hint]' is missing in type '[Guard<"plan", "pro", [Failure<"planNeeded", ZodObject<{ plan: ZodString ... , never, Kind, false>]' but required in type 'Hint<"Say who may come in first: a door, or `anyone`. \"plan\" is none">'.
+  a guard that is no door comes first
+    TS2322 Type '[Guard<"maintenance", null, [], null, null, never, never, Kind, false>]' is not assignable to type '[Gua ... l, null, never, never, Kind, false>] & Hint<"Say who may come in first: a door, or `anyone`. \"maintenance\" is none">'.
+      Property '[hint]' is missing in type '[Guard<"maintenance", null, [], null, null, never, never, Kind, false>]' but required in type 'Hint<"Say who may come in first: a door, or `anyone`. \"maintenance\" is none">'.
+  `plan` needs somebody who is signed in
+    TS2322 Type '[Guard<"anyone", null, [], null, null, never, never, Kind, true>, Guard<"plan", "pro", [Failure<"planNee ...  ZodString; }, $strip>>], null, null, "signedIn", never, Kind, false>] & Hint<"\"plan\" needs \"signedIn\" before it">'.
+      Property '[hint]' is missing in type '[Guard<"anyone", null, [], null, null, never, never, Kind, true>, Guard< ... >>], null, null, "signedIn", never, Kind, false>]' but required in type 'Hint<"\"plan\" needs \"signedIn\" before it">'.
+  the input has no id that `mine` could look at
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"min ...  ZodObject<{ id: ZodString; }, $strip>, "signedIn", never, Kind, false>] & Hint<"The input lacks what \"mine\" reads">'.
+      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... tring; }, $strip>, "signedIn", never, Kind, false>]' but required in type 'Hint<"The input lacks what \"mine\" reads">'.
+  the id is a number, and `mine` reads a text
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"min ...  ZodObject<{ id: ZodString; }, $strip>, "signedIn", never, Kind, false>] & Hint<"The input lacks what \"mine\" reads">'.
+      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... tring; }, $strip>, "signedIn", never, Kind, false>]' but required in type 'Hint<"The input lacks what \"mine\" reads">'.
+  nobody knows whether a write that was given up has happened
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"wit ... , [Failure<"tookTooLong", null>], null, null, never, never, "query", false>] & Hint<"\"within\" is not for a request">'.
+      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... ng", null>], null, null, never, never, "query", false>]' but required in type 'Hint<"\"within\" is not for a request">'.
+  a read needs no `once`
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"onc ... odObject<{ key: ZodUUID; }, $strip>, null, "signedIn", never, "request", false>] & Hint<"\"once\" is not for a query">'.
+      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... ID; }, $strip>, null, "signedIn", never, "request", false>]' but required in type 'Hint<"\"once\" is not for a query">'.
+  a request that is sent again would be counted again
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"lim ... UUID; }, $strip>, null, "signedIn", never, "request", false>] & Hint<"\"limit\" comes too early. It follows \"once\"">'.
+      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... l, "signedIn", never, "request", false>]' but required in type 'Hint<"\"limit\" comes too early. It follows \"once\"">'.
+  the same guard stands there two times
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"pla ... ect<{ plan: ZodString; }, $strip>>], null, null, "signedIn", never, Kind, false>] & Hint<"\"plan\" stands here twice">'.
+      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... ; }, $strip>>], null, null, "signedIn", never, Kind, false>]' but required in type 'Hint<"\"plan\" stands here twice">'.
+  a list that was made elsewhere has lost its order
+    TS2322 Type '(Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true> | Guard<"pl ...  }, $strip>>], null, null, "signedIn", never, Kind, false>)[] & Hint<"Say who may come in first: a door, or `anyone`">'.
+      Property '[hint]' is missing in type '(Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... null, "signedIn", never, Kind, false>)[]' but required in type 'Hint<"Say who may come in first: a door, or `anyone`">'.
+  a limit without a time
+    TS2345 Argument of type '"5"' is not assignable to parameter of type '`${number} per minute` | `${number} per hour` | `${number} per day`'.
+  no such time
+    TS2345 Argument of type '"5 per week"' is not assignable to parameter of type '`${number} per minute` | `${number} per hour` | `${number} per day`'.
+  no such plan
+    TS2345 Argument of type '"gold"' is not assignable to parameter of type '"pro"'.
+  a stranger could learn something from the input
+    TS2375 Type 'ZodObject<{ id: ZodString; }, $strip>' is not assignable to type 'ZodObject<{ id: ZodString; }, $strip>  ... fter it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ id: ZodString; }, $strip>' but required in type 'Hint<"A door comes before the input, or a stranger could learn something from it. Use `anyone`, and this guard after it">'.
+  every answer that is good has this name
+    TS2345 Argument of type '"ok"' is not assignable to parameter of type '"ok" & Hint<"\"ok\" is an answer of every operation already. Choose another name">'.
+      Type 'string' is not assignable to type 'Hint<"\"ok\" is an answer of every operation already. Choose another name">'.
+  a failure is no good answer
+    TS2345 Argument of type '200' is not assignable to parameter of type 'FailureStatus'.
+  nobody could match a name that is not known
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'string & Hint<"Write the name out right here, or nobody knows which failures there are">'.
+      Type 'string' is not assignable to type 'Hint<"Write the name out right here, or nobody knows which failures there are">'.
+  the name of the failure would be lost
+    TS2379 Argument of type 'ZodObject<{ status: ZodString; }, $strip>' is not assignable to parameter of type 'ZodObject ... s field">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ status: ZodString; }, $strip>' but required in type 'Hint<"\"status\" is the name of the failure itself. Choose another name for this field">'.
+  a date arrives as a text
+    TS2379 Argument of type 'ZodObject<{ until: ZodDate; }, $strip>' is not assignable to parameter of type 'ZodObject<{  ... json())">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ until: ZodDate; }, $strip>' but required in type 'Hint<"This ...  z.iso.datetime(), z.array() or z.string(), and z.json() for whatever comes, also in z.object({}).catchall(z.json())">'.
+  the good answer can be `sent` as well
+    TS2322 Type '[Failure<"sent", null>]' is not assignable to type '[Failure<"sent", null>] & Hint<"The good answer can have the status \"sent\" as well, so nobody could tell them apart. Choose another name">'.
+      Property '[hint]' is missing in type '[Failure<"sent", null>]' but required in type 'Hint<"The good answer can have the status \"sent\" as well, so nobody could tell them apart. Choose another name">'.
+  the good answer can be anything
+    TS2322 Type '[Failure<"full", null>]' is not assignable to type '[Failure<"full", null>] & Hint<"The good answer can have the status \"full\" as well, so nobody could tell them apart. Choose another name">'.
+      Property '[hint]' is missing in type '[Failure<"full", null>]' but required in type 'Hint<"The good answer can have the status \"full\" as well, so nobody could tell them apart. Choose another name">'.
+  the good answer can be `sent`, also when it need not be there
+    TS2322 Type '[Failure<"sent", null>]' is not assignable to type '[Failure<"sent", null>] & Hint<"The good answer can have the status \"sent\" as well, so nobody could tell them apart. Choose another name">'.
+      Property '[hint]' is missing in type '[Failure<"sent", null>]' but required in type 'Hint<"The good answer can have the status \"sent\" as well, so nobody could tell them apart. Choose another name">'.
+  the good answer can be `sent`, also when it may be empty
+    TS2322 Type '[Failure<"sent", null>]' is not assignable to type '[Failure<"sent", null>] & Hint<"The good answer can have the status \"sent\" as well, so nobody could tell them apart. Choose another name">'.
+      Property '[hint]' is missing in type '[Failure<"sent", null>]' but required in type 'Hint<"The good answer can have the status \"sent\" as well, so nobody could tell them apart. Choose another name">'.
+  one name, and once with data and once without
+    TS2322 Type '[Failure<"full", null>, Failure<"full", ZodObject<{ most: ZodNumber; }, $strip>>]' is not assignable to  ... ect<{ most: ZodNumber; }, $strip>>] & Hint<"There are two failures with the name \"full\", and they are not the same">'.
+      Property '[hint]' is missing in type '[Failure<"full", null>, Failure<"full", ZodObject<{ most: ZodNumber; }, $strip>>]' but required in type 'Hint<"There are two failures with the name \"full\", and they are not the same">'.
+  `mine` says it without data
+    TS2322 Type '[Failure<"folderNotFound", ZodObject<{ id: ZodString; }, $strip>>]' is not assignable to type '[Failure< ... ect<{ id: ZodString; }, $strip>>] & Hint<"A guard of this operation says \"folderNotFound\" already, with other data">'.
+      Property '[hint]' is missing in type '[Failure<"folderNotFound", ZodObject<{ id: ZodString; }, $strip>>]' but required in type 'Hint<"A guard of this operation says \"folderNotFound\" already, with other data">'.
+  a date arrives as a text
+    TS2375 Type 'ZodObject<{ after: ZodDate; }, $strip>' is not assignable to type 'ZodObject<{ after: ZodDate; }, $strip ... json())">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ after: ZodDate; }, $strip>' but required in type 'Hint<"This ...  z.iso.datetime(), z.array() or z.string(), and z.json() for whatever comes, also in z.object({}).catchall(z.json())">'.
+  the server would read the number that the client has made of it
+    TS2375 Type 'ZodObject<{ most: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>' is not assignable to typ ...  use it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ most: ZodPipe<ZodString, ZodTransform<number, string>>; }, $ ... , and the second one could not read what the first one made of it. Keep what is sent, and change it where you use it">'.
+  a date arrives as a text, also inside of a list
+    TS2375 Type 'ZodArray<ZodObject<{ made: ZodDate; }, $strip>>' is not assignable to type 'ZodArray<ZodObject<{ made: Z ... json())">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodArray<ZodObject<{ made: ZodDate; }, $strip>>' but required in type 'H ...  z.iso.datetime(), z.array() or z.string(), and z.json() for whatever comes, also in z.object({}).catchall(z.json())">'.
+  an input has fields, so that it can get more of them
+    TS2375 Type 'ZodString' is not assignable to type 'Schema<object>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type 'string' is not assignable to type 'object'.
+  a Map arrives as an empty object
+    TS2375 Type 'ZodObject<{ names: ZodMap<ZodString, ZodString>; }, $strip>' is not assignable to type 'ZodObject<{ name ... json())">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ names: ZodMap<ZodString, ZodString>; }, $strip>' but require ...  z.iso.datetime(), z.array() or z.string(), and z.json() for whatever comes, also in z.object({}).catchall(z.json())">'.
+  nobody knows what comes along, and it may be no JSON
+    TS2375 Type 'ZodObject<{ id: ZodString; }, $loose>' is not assignable to type 'ZodObject<{ id: ZodString; }, $loose>  ... json())">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ id: ZodString; }, $loose>' but required in type 'Hint<"This  ...  z.iso.datetime(), z.array() or z.string(), and z.json() for whatever comes, also in z.object({}).catchall(z.json())">'.
+  a read may be sent as often as one likes
+    TS2353 Object literal may only specify known properties, and 'twice' does not exist in type 'QueryDefinition<ZodObjec ... Object<{}, $strip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>]>'.
+  a write is made of nothing
+    TS2353 Object literal may only specify known properties, and 'from' does not exist in type 'RequestDefinition<ZodObje ... d<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], { [x: string]: undefined; }>'.
+  a folder has no `key`
+    TS2322 Type '"key"' is not assignable to type 'FieldOf<{ id: string; name: string; revision: number; }, string | number>'.
+  a read takes nothing away
+    TS2322 Type '"gone"' is not assignable to type '"one"'.
+  this is one folder and no list
+    TS2322 Type '"many"' is not assignable to type '"one"'.
+  a name is a text
+    TS2322 Type '({ id }: { id: string; name: string; revision: number; }) => { readonly id: string; readonly name: 1; }' ... ; } & CheckedSoon<{ id?: string; name?: string; revision?: number; }, { id: string; name: string; revision: number; }>'.
+      Type 'number' is not assignable to type 'string'.
+  nobody knows this color
+    TS2322 Type '({ id }: { id: string; }) => { readonly id: string; readonly color: "green"; }' is not assignable to typ ... ber; }; }, { id: string; color: "blue" | "red"; isDone: true; tags: ("a" | "b")[]; at: [number, { side: "left"; }]; }>'.
+      Type '"green"' is not assignable to type '"blue" | "red"'.
+  the two places of `at` are the other way round
+    TS2322 Type '({ id }: { id: string; }) => { readonly id: string; readonly at: readonly [{ readonly side: "left"; }, 1 ... ber; }; }, { id: string; color: "blue" | "red"; isDone: true; tags: ("a" | "b")[]; at: [number, { side: "left"; }]; }>'.
+      Type 'number' is not assignable to type '{ side: "left"; }'.
+  the answer has no `colour`
+    TS2322 Type '({ id }: { id: string; }) => { readonly id: string; readonly colour: "red"; }' is not assignable to type '(input: { id: string; }) => never'.
+      The intersection '{ readonly id: string; readonly colour: "red"; } & CheckedSoon<{ readonly id: string; readon ... er, { side: "left"; }]; }>' was reduced to 'never' because property 'colour' has conflicting types in some constituents.
+  the cursor is added
+    TS2375 Type 'ZodObject<{ cursor: ZodString; }, $strip>' is not assignable to type 'ZodObject<{ cursor: ZodString; },  ... f input">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ cursor: ZodString; }, $strip>' but required in type 'Hint<"\"cursor\" is added by `pages`. Take it out of input">'.
+  a list holds many
+    TS2322 Type '"one"' is not assignable to type '"many"'.
+  a plain text is no id, also further inside
+    TS2322 Type 'string' is not assignable to type 'string & $brand<"FolderId">'.
+      Type 'string' is not assignable to type '$brand<"FolderId">'.
+src/contracts/effect.contracts.ts
+  the list has no folder
+    TS2375 Type 'Effect<FolderRow[], never, Given<"mine">>' is not assignable to type 'Effect<{ id: string; name: string; ... within">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '"mine"' is not assignable to type '"signedIn" | "within"'.
+  `rename` has no `once`, so there is no transaction
+    TS2375 Type 'Effect<FolderRow, never, Given<"mine"> | Given<"once">>' is not assignable to type 'Effect<{ id: string; ... gnedIn">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '"once"' is not assignable to type '"mine" | "plan" | "signedIn"'.
+  nobody said that it needs the database
+    TS2375 Type 'Effect<FolderRow, never, Database | Given<"mine">>' is not assignable to type 'Effect<{ id: string; name ... gnedIn">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'given' is missing in type 'Database' but required in type 'Given<"mine" | "signedIn">'.
+  not a failure of this operation
+    TS2375 Type 'Effect<never, { readonly status: "folderLimit"; readonly most: 5; }, never>' is not assignable to type ' ... gnedIn">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '{ readonly status: "folderLimit"; readonly most: 5; }' is not assignable to type 'never'.
+  it lacks how many there may be
+    TS2375 Type 'Effect<never, { readonly status: "folderLimit"; }, never>' is not assignable to type 'Effect<{ id: strin ... gnedIn">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'most' is missing in type '{ readonly status: "folderLimit"; }' but required in type '{ most: number; }'.
+  an error of a library is nothing that the contract knows
+    TS2375 Type 'Effect<never, Error, never>' is not assignable to type 'Effect<{ id: string; name: string; revision: num ... within">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type 'Error' is not assignable to type 'never'.
+  the answer lacks the revision
+    TS2375 Type 'Effect<{ id: string; name: string; }, never, Given<"mine">>' is not assignable to type 'Effect<{ id: str ... gnedIn">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'revision' is missing in type '{ id: string; name: string; }' but required in type '{ id: string; name: string; revision: number; }'.
+  it forgets the operation
+    TS2375 Type 'Effect<void, never, never>' is not assignable to type 'Effect<Answered, { status: "planNeeded"; } & { pl ... gnedIn">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type 'void' is not assignable to type 'Answered'.
+  a refusal of somebody else
+    TS2375 Type 'Effect<never, { readonly status: "folderNotFound"; }, never>' is not assignable to type 'Effect<Answered ... gnedIn">>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '"folderNotFound"' is not assignable to type '"planNeeded"'.
+  `mine` has to give the folder
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ folder: FolderRow; }'.
+      Property 'folder' is missing in type '{}' but required in type '{ folder: FolderRow; }'.
+  nobody signs in before `signedIn`
+    TS2375 Type 'Effect<Answered, never, Given<"signedIn">>' is not assignable to type 'Effect<Answered, { status: "signe ... n<never>>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '"signedIn"' is not assignable to type 'never'.
+  a user has no such field
+    TS2339 Property 'key' does not exist on type 'User'.
+  neither `once` nor `limit` comes after `mine`
+    TS2322 Type 'EffectKeeper<null, Given<"mine">>' is not assignable to type 'Pick<G, "limit" | "once">'.
+      Type '"mine"' is not assignable to type '"signedIn"'.
+  `limit` gives nothing
+    TS2339 Property 'tx' does not exist on type 'Nothing'.
+  it needs the database
+    TS2345 Argument of type 'EffectServe<Database>' is not assignable to parameter of type 'EffectServe'.
+      Type 'Database' is not assignable to type 'never'.
+  nobody does the work of the widget
+    TS2741 Property 'widget' is missing in type '{ folders: EffectWork<{ list: Operation<"query", ZodObject<{}, $strip>,  ... [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }, Database>'.
+  nobody wrote the guard `plan`
+    TS2322 Type 'undefined' is not assignable to type 'EffectHalfOf<Guard<"plan", "pro", [Failure<"planNeeded", ZodObject<{ plan: ZodString; }, $strip>>], null, null, "signedIn", never, Kind, false>, Database>'.
+  an operation without a door has no user
+    TS18048 'gives.user' is possibly 'undefined'.
+src/contracts/server.contracts.ts
+  both give `user`, and one of them would be lost
+    TS2339 Property 'user' does not exist on type 'Hint<"Two guards of this operation give \"user\", and one of them would be lost">'.
+  every guard is told `headers` already
+    TS2353 Object literal may only specify known properties, and 'headers' does not exist in type 'Hint<"Every guard is told something named \"headers\" already. Choose another name in `interface Gives`">'.
+  the answer lacks the revision
+    TS2322 Type 'Promise<{ id: string; name: string; }>' is not assignable to type 'Promise<{ id: string; name: string; revision: number; }>'.
+      Property 'revision' is missing in type '{ id: string; name: string; }' but required in type '{ id: string; name: string; revision: number; }'.
+  not a failure of this operation
+    TS2322 Type 'Promise<{ status: string; most: number; }>' is not assignable to type 'Promise<{ id: string; name: string; revision: number; }>'.
+      Type '{ status: string; most: number; }' is missing the following properties from type '{ id: string; name: string; revision: number; }': id, name, revision
+  the list has no folder
+    TS2339 Property 'folder' does not exist on type 'Flat<Nothing & { user: User; }>'.
+  a row that is `deleted` would leave as the failure `deleted`
+    TS2322 Type 'Promise<FolderRow & { status: "deleted" | "there"; }>' is not assignable to type 'Promise<{ status: "del ... nd one that sounds like a failure would leave as that failure. Take it out of the row, or name it in the output">; })>'.
+      Type '"there"' is not assignable to type '"deleted"'.
+  it forgets the operation
+    TS2322 Type 'Promise<undefined>' is not assignable to type 'Promise<Answered | ({ status: "planNeeded"; } & { plan: string; })>'.
+      Type 'undefined' is not assignable to type 'Answered | ({ status: "planNeeded"; } & { plan: string; })'.
+  a refusal of somebody else
+    TS2322 Type 'Promise<{ status: "folderNotFound"; }>' is not assignable to type 'Promise<Answered | ({ status: "planNeeded"; } & { plan: string; })>'.
+      Type '"folderNotFound"' is not assignable to type '"planNeeded"'.
+  it lacks which plan is needed
+    TS2322 Type 'Promise<{ status: "planNeeded"; }>' is not assignable to type 'Promise<Answered | ({ status: "planNeeded"; } & { plan: string; })>'.
+      Property 'plan' is missing in type '{ status: "planNeeded"; }' but required in type '{ plan: string; }'.
+  `mine` has to give the folder
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ folder: FolderRow; }'.
+      Property 'folder' is missing in type '{}' but required in type '{ folder: FolderRow; }'.
+  `mine` reads the id, and nothing else
+    TS2339 Property 'name' does not exist on type '{ id: string; }'.
+  the other operation has fifty
+    TS2322 Type '({ options }: { options: "5 per day"; }, next: Next<Nothing>) => Promise<Answered>' is not assignable to ... y", [Failure<"limited", ZodObject<{ until: ZodISODateTime; }, $strip>>], null, null, "signedIn", "once", Kind, false>>'.
+      Type '"50 per day"' is not assignable to type '"5 per day"'.
+  a user has no such field
+    TS2339 Property 'key' does not exist on type 'User'.
+  nobody wrote the guard `plan`
+    TS2322 Type 'undefined' is not assignable to type 'HalfOf<Guard<"plan", "pro", [Failure<"planNeeded", ZodObject<{ plan: ZodString; }, $strip>>], null, null, "signedIn", never, Kind, false>>'.
+  nobody does the work of the widget
+    TS2741 Property 'widget' is missing in type '{ folders: Work<{ list: Operation<"query", z.ZodObject<{}, z.core.$strip ... rip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>'.
+  an operation without a door has no user
+    TS18048 'given.user' is possibly 'undefined'.
+src/contracts/testing.contracts.ts
+  a failure of another operation
+    TS2345 Argument of type '{ status: "folderLimit"; }' is not assignable to parameter of type 'MockSaid<Operation<"quer ... tFound", null>], null, ZodObject<{ id: ZodString; }, $strip>, "signedIn", never, Kind, false>], false>> | null) | null'.
+      Type '"folderLimit"' is not assignable to type '"folderNotFound" | "ok" | "signedOut" | "stopped" | undefined'.
+  it lacks how many there may be
+    TS2345 Argument of type '{ status: "folderLimit"; }' is not assignable to parameter of type 'MockSaid<Operation<"requ ... ZodObject<{ until: ZodISODateTime; }, $strip>>], null, null, "signedIn", "once", Kind, false>], false>> | null) | null'.
+      Property 'most' is missing in type '{ status: "folderLimit"; }' but required in type '{ most: number; }'.
+  the answer lacks the revision
+    TS2345 Argument of type '{ status: "ok"; value: { id: string; name: string; }; }' is not assignable to parameter of t ... tFound", null>], null, ZodObject<{ id: ZodString; }, $strip>, "signedIn", never, Kind, false>], false>> | null) | null'.
+      Property 'revision' is missing in type '{ id: string; name: string; }' but required in type '{ id: string; name: string; revision: number; }'.
+  nobody can say `invalid`: what is wrong with an input is in the contract
+    TS2345 Argument of type '{ status: "invalid"; }' is not assignable to parameter of type 'MockSaid<Operation<"query",  ... tFound", null>], null, ZodObject<{ id: ZodString; }, $strip>, "signedIn", never, Kind, false>], false>> | null) | null'.
+      Type '"invalid"' is not assignable to type '"folderNotFound" | "ok" | "signedOut" | "stopped" | undefined'.
+  a failure of another operation
+    TS2345 Argument of type '({ id }: { id: string; }) => { status: "folderLimit"; } | null' is not assignable to paramet ... tFound", null>], null, ZodObject<{ id: ZodString; }, $strip>, "signedIn", never, Kind, false>], false>> | null) | null'.
+      Property 'value' is missing in type '{ status: "folderLimit"; }' but required in type '{ status: "ok"; value: { id: string; name: string; revision: number; }; }'.
+  the input has no name
+    TS2339 Property 'name' does not exist on type '{ id: string; }'.
+  a folder has a revision
+    TS2345 Argument of type '{ id: string; name: string; }' is not assignable to parameter of type '{ id: string; name: string; revision: number; }'.
+      Property 'revision' is missing in type '{ id: string; name: string; }' but required in type '{ id: string; name: string; revision: number; }'.
+  nobody said what the app does when somebody is signed out
+    TS2345 Argument of type '{ make: Make; }' is not assignable to parameter of type 'MockClientOptions<{ folders: { list ... rip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>'.
+      Property 'refused' is missing in type '{ make: Make; }' but required in type 'Omit<ClientSettings & { who?: Wh ... <"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>; }, "fetch" | "guards" | "report" | "url">'.
+  a mock has no address
+    TS2353 Object literal may only specify known properties, and 'url' does not exist in type 'MockClientOptions<{ folder ... rip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>'.
+  a cache has to know whose it is, in a test as well
+    TS2345 Argument of type '{ make: Make; refused: { signedOut: () => void; }; cache: ClientCache; }' is not assignable  ... rip>, [], [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>'.
+      Property 'who' is missing in type '{ make: Make; refused: { signedOut: () => void; }; cache: ClientCache; }' b ... <"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }>; }, "fetch" | "guards" | "report" | "url">'.
+  no operation has this path
+    TS2322 Type '"folders.make"' is not assignable to type '"folders.create" | "folders.delete" | "folders.get" | "folders.list" | "folders.quotes.add" | "folders.quotes.list" | "folders.rename" | "widget.get"'.
+  no operation has this path
+    TS2322 Type '"bin.empty"' is not assignable to type '"folders.create" | "folders.delete" | "folders.get" | "folders.list" | "folders.quotes.add" | "folders.quotes.list" | "folders.rename" | "widget.get"'.
+  a patience has a unit
+    TS2322 Type 'number' is not assignable to type '`${number}s`'.
+  there is no example for the other operations
+    TS2741 Property 'folders' is missing in type '{ widget: Samples<{ get: Operation<"query", ZodObject<{}, $strip>, ZodO ... , [Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>], false>; }; }, Person>'.
