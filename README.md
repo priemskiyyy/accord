@@ -1,0 +1,113 @@
+# Accord
+
+**One contract between a server and its apps, that nobody can use wrong without noticing.** You write down what an app may ask, who may ask it, and what comes back. The server, the client, the cache and the hooks follow from it.
+
+- **Who may ask stands in the contract.** Every operation begins with a door, or it does not compile. The work gets the folder, and never an id that nobody has looked at.
+- **Only what the contract says leaves the server.** A new column of a table stays where it is.
+- **Every answer has a `status`**, and the client never throws. Forget one, and your `match` does not compile.
+- **Nothing is done twice** that nobody called safe. `once` keeps the answer in the same transaction as the work.
+- **An old app goes on working.** `accord check` compares the contract with the one that people have, and shows a value that would break them.
+- **What types cannot see is found by a tool.** `accord attack` asks as a neighbour, `accord stress` asks with many devices at the same moment.
+
+Nothing has been published yet. [Getting started](docs/getting-started.md) goes from nothing to a screen, and [what it does not do](docs/limits.md) is worth reading before you decide.
+
+## Say what there is
+
+```ts
+// src/contract/folders/rename.ts
+import { request } from "@priemskiyyy/accord";
+import { mine, signedIn } from "@/guards";
+import { Folder, FolderId, Name } from "@/schemas";
+import { z } from "zod";
+
+export default request({
+  input: z.object({ id: FolderId, name: Name }),
+  output: Folder,
+  fails: [],
+  needs: [signedIn, mine],
+  holds: { thing: "folder", as: "one", id: "id", version: "revision" },
+  twice: "harmless",
+  soon: ({ id, name }) => ({ id, name }),
+});
+```
+
+`npx accord generate` makes the tree, a hook for each operation, `openapi.json` and a page for people out of it.
+
+## Do it
+
+The guards have asked already, so this is all that is left:
+
+```ts
+import type { Work } from "@priemskiyyy/accord/server";
+import type { Api } from "@/api/api";
+
+export const rename: Work<Api>["folders"]["rename"] = async (
+  { name },
+  { folder },
+) => ({ ...folder, name, revision: folder.revision + 1 });
+```
+
+## Use it
+
+```tsx
+import { useFoldersList } from "@/api/hooks/useFoldersList";
+import { useFoldersRename } from "@/api/hooks/useFoldersRename";
+import { explain } from "@/app/explain";
+import { match } from "ts-pattern";
+
+export const Folders = () => {
+  const folders = useFoldersList();
+  const rename = useFoldersRename();
+
+  return match(folders)
+    .with({ status: "pending" }, () => <p>Loading.</p>)
+    .with({ status: "ok" }, ({ value }) =>
+      value.map(({ id, name }) => (
+        <button key={id} onClick={() => rename({ id, name: "New name" })}>
+          {name}
+        </button>
+      )),
+    )
+    .otherwise((problem) => <p>{explain(problem)}</p>);
+};
+```
+
+The new name is there at once, in every list and on every page, and the old one comes back when the server refuses. Nobody writes a query key.
+
+## Try to break it
+
+```sh
+npx accord attack                  # as a stranger, a neighbour, and twice
+npx accord stress --devices 8,32   # many at the same moment, over a bad network
+npx accord check                   # against the apps that people have
+```
+
+## What is in it
+
+| Import                         | For                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| `@priemskiyyy/accord`          | [the contract](docs/contract.md): `query`, `request`, `pages`, `guard`, `open` |
+| `@priemskiyyy/accord/guards`   | [`once`, `limit`, `version`, `within`](docs/guards.md)                         |
+| `@priemskiyyy/accord/server`   | [the server](docs/server.md): `serve`, `keep`, `memory`                        |
+| `@priemskiyyy/accord/hono`     | HTTP, on Node, Bun, Deno and Workers                                           |
+| `@priemskiyyy/accord/effect`   | [the same server with Effect](docs/effect.md)                                  |
+| `@priemskiyyy/accord/client`   | [the client](docs/client.md)                                                   |
+| `@priemskiyyy/accord/tanstack` | the cache, on your TanStack Query                                              |
+| `@priemskiyyy/accord/react`    | [the hooks](docs/screens.md), on the web and in React Native                   |
+| `@priemskiyyy/accord/testing`  | [`attack`, `stress` and a mock of the whole API](docs/testing.md)              |
+| `@priemskiyyy/accord/tools`    | for whoever builds a tool on contracts. The command does                       |
+
+| Package                                             | For                                                 |
+| --------------------------------------------------- | --------------------------------------------------- |
+| [`@priemskiyyy/accord`](packages/core)              | everything above                                    |
+| [`@priemskiyyy/accord-cli`](packages/cli)           | [the command](docs/command.md)                      |
+| [`@priemskiyyy/accord-postgres`](packages/postgres) | [`once` and `limit` in PostgreSQL](docs/storing.md) |
+| [`@priemskiyyy/accord-d1`](packages/d1)             | [`once` and `limit` in D1](docs/storing.md#d1)      |
+
+[`examples/shop`](examples/shop) is a small app with a server, and [`examples/expo`](examples/expo) the same on a phone. [Contributing](CONTRIBUTING.md) has the checks.
+
+Zod 4, Hono, Effect, React and TanStack Query are peers. You install the ones that you use, and the contract alone needs only Zod.
+
+## License
+
+MIT
