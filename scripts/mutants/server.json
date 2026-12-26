@@ -1,0 +1,138 @@
+{
+  "by": ["packages/core/src/server", "packages/core/src/hono"],
+  "mutants": [
+    {
+      "name": "an answer leaves unchecked",
+      "file": "packages/core/src/server/sealAnswer.ts",
+      "before": "value: read.value } }",
+      "after": "value: said } }"
+    },
+    {
+      "name": "a failure takes more with it",
+      "file": "packages/core/src/server/sealFailure.ts",
+      "before": "body: { status: code, ...read.value }",
+      "after": "body: { ...Object(said), status: code }"
+    },
+    {
+      "name": "a guard lets somebody in without `next`",
+      "file": "packages/core/src/server/answerOne.ts",
+      "before": "if (isMade(said)) {",
+      "after": "if (Date.now() > 0) {"
+    },
+    {
+      "name": "a stranger learns from the input",
+      "file": "packages/core/src/server/answerOne.ts",
+      "before": "const input = guard.reads === null ? null : readInput();",
+      "after": "const input = readInput();"
+    },
+    {
+      "name": "a refused write tells the others",
+      "file": "packages/core/src/server/answerOne.ts",
+      "before": "isGood = isGood || answer.http === 200;",
+      "after": "isGood = true;"
+    },
+    {
+      "name": "two guards give the same name",
+      "file": "packages/core/src/server/types/GivenTo.ts",
+      "before": "[Clash<Needs>] extends [never]",
+      "after": "[never] extends [never]",
+      "by": "types"
+    },
+    {
+      "name": "the reason of a break goes out",
+      "file": "packages/core/src/server/createBroken.ts",
+      "before": "code: report(error, { operation })",
+      "after": "code: `${error} ${report(error, { operation })}`"
+    },
+    {
+      "name": "what was kept goes out as it was",
+      "file": "packages/core/src/server/keep.ts",
+      "before": "kept.answer.body[\"value\"]",
+      "after": "kept.answer.body"
+    },
+    {
+      "name": "two people share a key",
+      "file": "packages/core/src/server/keep.ts",
+      "before": "[who(told), told.operation, told.sent.key]",
+      "after": "[told.sent.key]"
+    },
+    {
+      "name": "a key answers another input",
+      "file": "packages/core/src/server/memory.ts",
+      "before": "if (had.input !== input) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a refusal is kept",
+      "file": "packages/core/src/server/memory.ts",
+      "before": "if (isDone(answer)) {",
+      "after": "if (Date.now() > 0) {"
+    },
+    {
+      "name": "a limit limits nothing",
+      "file": "packages/core/src/server/keep.ts",
+      "before": "if (until !== null) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a guard calls `next` twice",
+      "file": "packages/core/src/server/answerOne.ts",
+      "before": "if (isCalled) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "`changed` that breaks breaks the answer",
+      "file": "packages/core/src/server/createServer.ts",
+      "before": "        reportBreak(error);\n      }",
+      "after": "        throw error;\n      }"
+    },
+    {
+      "name": "a body may be as big as it likes",
+      "file": "packages/core/src/hono/readBody.ts",
+      "before": "if (size > most) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "every site may ask",
+      "file": "packages/core/src/hono/hono.ts",
+      "before": "if (!isAllowedOrigin(req.raw, origins)) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a form of another site is read",
+      "file": "packages/core/src/hono/hono.ts",
+      "before": "if (!/^application\\/json\\b/i.test(req.header(\"content-type\") ?? \"\")) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a trap reaches the work",
+      "file": "packages/core/src/server/readOutside.ts",
+      "before": "if (trap !== null) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "broken letters are guessed",
+      "file": "packages/core/src/hono/readBody.ts",
+      "before": "{ fatal: true }",
+      "after": "{ fatal: false }"
+    },
+    {
+      "name": "the others hear of it before the work is over",
+      "file": "packages/core/src/server/answerOne.ts",
+      "before": "if (running === 0 && isGood) {",
+      "after": "if (isGood) {"
+    },
+    {
+      "name": "a row with a column `status` is a refusal",
+      "file": "packages/core/src/server/sealWork.ts",
+      "before": "if (names.length === 0) {",
+      "after": "if (names.length >= 0) {"
+    },
+    {
+      "name": "what JSON cannot hold goes out",
+      "file": "packages/core/src/server/createServer.ts",
+      "before": "if (problem !== null) {",
+      "after": "if (problem?.message === \"\") {"
+    }
+  ]
+}

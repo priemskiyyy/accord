@@ -1,0 +1,65 @@
+{
+  "by": ["packages/d1/src"],
+  "mutants": [
+    {
+      "name": "a refusal is saved",
+      "file": "packages/d1/src/d1.ts",
+      "before": "if (!isDone(answer)) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "whoever was slower is saved as well",
+      "file": "packages/d1/src/d1.ts",
+      "before": "          tx.check(\n            \"select 1 where not exists (select 1 from accord_once where key = ?1)\",\n            [key],\n          );\n\n          const answer = await work(tx);\n\n          if (!isDone(answer)) {\n            throw new TakenBack({ status: \"done\", answer });\n          }\n\n          tx.run(\n            write(\n              `insert into accord_once ",
+      "after": "          tx.check(\n            \"select 1 where ?1 = ?1\",\n            [key],\n          );\n\n          const answer = await work(tx);\n\n          if (!isDone(answer)) {\n            throw new TakenBack({ status: \"done\", answer });\n          }\n\n          tx.run(\n            write(\n              `insert or replace into accord_once "
+    },
+    {
+      "name": "a lost answer is an error, though it was saved",
+      "file": "packages/d1/src/d1.ts",
+      "before": "if (had !== undefined) {\n          return readKept(had, input);\n        }\n\n        if (error",
+      "after": "if (error"
+    },
+    {
+      "name": "a refusal does not look for a twin",
+      "file": "packages/d1/src/d1.ts",
+      "before": "        const had = await read(key);\n\n        if (had !== undefined) {\n          return readKept(had, input);\n        }\n\n        if (error instanceof TakenBack) {\n          return error.kept;\n        }\n",
+      "after": "        if (error instanceof TakenBack) {\n          return error.kept;\n        }\n\n        const had = await read(key);\n\n        if (had !== undefined) {\n          return readKept(had, input);\n        }\n"
+    },
+    {
+      "name": "limit lets one more in",
+      "file": "packages/d1/src/store/createCounter.ts",
+      "before": "or used < ?3 returning",
+      "after": "or used <= ?3 returning"
+    },
+    {
+      "name": "limit counts on in the next minute",
+      "file": "packages/d1/src/store/createCounter.ts",
+      "before": "iif(until = excluded.until, used + 1, 1)",
+      "after": "used + 1"
+    },
+    {
+      "name": "a number that arrives as 3.0 divides in another way",
+      "file": "packages/d1/src/store/createCounter.ts",
+      "before": "(${CLOCK} / cast(?2 as integer) + 1)",
+      "after": "(${CLOCK} / ?2 + 1)"
+    },
+    {
+      "name": "limits that are over stay",
+      "file": "packages/d1/src/d1.ts",
+      "before": "where until <= ${CLOCK}",
+      "after": "where until <= ${CLOCK} - 86400000000"
+    },
+    {
+      "name": "forget says how many limits went",
+      "file": "packages/d1/src/d1.ts",
+      "before": "const [, gone] = await db.batch",
+      "after": "const [gone] = await db.batch"
+    },
+    {
+      "name": "the time is in seconds",
+      "file": "packages/d1/src/store/CLOCK.ts",
+      "before": "* 1000 as integer",
+      "after": "as integer"
+    }
+  ]
+}

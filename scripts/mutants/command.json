@@ -1,0 +1,185 @@
+{
+  "by": ["packages/cli/src"],
+  "mutants": [
+    {
+      "name": "the lock compares answers the wrong way round",
+      "file": "packages/cli/src/lock/compareLocks.ts",
+      "before": "findBetween(is.output, was.output)",
+      "after": "findBetween(was.output, is.output)"
+    },
+    {
+      "name": "a new guard is not said",
+      "file": "packages/cli/src/lock/compareLocks.ts",
+      "before": "if (before === undefined) {\n      return [\n        {\n          level: \"breaks\"",
+      "after": "if (before === null) {\n      return [\n        {\n          level: \"breaks\""
+    },
+    {
+      "name": "a field that may be missing is no break",
+      "file": "packages/cli/src/lock/findBreaks.ts",
+      "before": "from.fields[name]?.isNeeded === true",
+      "after": "from.fields[name] !== undefined"
+    },
+    {
+      "name": "one kind of several is enough to be sure",
+      "file": "packages/cli/src/lock/findBreaks.ts",
+      "before": "one.isSure && fits(one.value, from) && !mayFit(one.value, to)",
+      "after": "one.isSure && fits(one.value, from)"
+    },
+    {
+      "name": "a strict object is like any other",
+      "file": "packages/cli/src/lock/findBreaks.ts",
+      "before": "if (theirs === \"refused\") {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "more than 2 is 2 for whole numbers",
+      "file": "packages/cli/src/lock/isCovered.ts",
+      "before": "if (whole === bound.at && !bound.isIn) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a longer list is no break",
+      "file": "packages/cli/src/lock/isCovered.ts",
+      "before": "from.least >= to.least && isNotAbove(from.most, to.most)",
+      "after": "from.least >= to.least"
+    },
+    {
+      "name": "steps are compared the wrong way round",
+      "file": "packages/cli/src/lock/isCovered.ts",
+      "before": "Number.isInteger(from / to)",
+      "after": "Number.isInteger(to / from)"
+    },
+    {
+      "name": "left over hooks stay",
+      "file": "packages/cli/src/files/findLeftOver.ts",
+      "before": "left.push(file);",
+      "after": ""
+    },
+    {
+      "name": "a file of yours is written over",
+      "file": "packages/cli/src/files/saveFiles.ts",
+      "before": "had !== null && !isGenerated(had)",
+      "after": "had === \"\""
+    },
+    {
+      "name": "check does not fail at a break",
+      "file": "packages/cli/src/command/runCheck.ts",
+      "before": "Math.min(1, old.length + broken)",
+      "after": "Math.min(1, old.length)"
+    },
+    {
+      "name": "release moves the lock over a break",
+      "file": "packages/cli/src/command/runRelease.ts",
+      "before": "text === null || isForced",
+      "after": "text === null || !isForced"
+    },
+    {
+      "name": "an unknown folder in from is fine",
+      "file": "packages/cli/src/contract/findProblems.ts",
+      "before": "if (!folders.has(folder)) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "two operations with one name are fine",
+      "file": "packages/cli/src/contract/findProblems.ts",
+      "before": "if (other !== undefined) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "an address in openapi leads nowhere",
+      "file": "packages/cli/src/generate/createSchemas.ts",
+      "before": "named.set(toName(`${NAMED}${id}`), move(one, toAddress));",
+      "after": "named.set(id, move(one, toAddress));"
+    },
+    {
+      "name": "a new failure is not said",
+      "file": "packages/cli/src/lock/compareLocks.ts",
+      "before": "          level: \"look\",\n          what: `can fail",
+      "after": "          level: \"breaks\",\n          what: `can fail"
+    },
+    {
+      "name": "a loose operation is fine",
+      "file": "packages/cli/src/contract/findProblems.ts",
+      "before": "if (!path.includes(\".\")) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "`attack` ends well with something wrong",
+      "file": "packages/cli/src/command/runAttack.ts",
+      "before": "Math.min(1, found.length)",
+      "after": "Math.min(0, found.length)"
+    },
+    {
+      "name": "`stress` ends well with something wrong",
+      "file": "packages/cli/src/command/runStress.ts",
+      "before": "Math.min(1, all",
+      "after": "Math.min(0, all"
+    },
+    {
+      "name": "`stress` takes only the first number of devices",
+      "file": "packages/cli/src/command/runStress.ts",
+      "before": "of devices) {",
+      "after": "of devices.slice(0, 1)) {"
+    },
+    {
+      "name": "too slow is fine",
+      "file": "packages/cli/src/command/runStress.ts",
+      "before": "slow > most",
+      "after": "slow < 0"
+    },
+    {
+      "name": "a file that is no trial is taken for one",
+      "file": "packages/cli/src/command/loadTrial.ts",
+      "before": "if (!isTrial(trial)) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "an option of another command is dropped",
+      "file": "packages/cli/src/command/readOrder.ts",
+      "before": "if (value !== false && !options.includes(option)) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "what is skipped is not said",
+      "file": "packages/cli/src/command/runAttack.ts",
+      "before": "    io.out(`skipped  ${text}`);\n",
+      "after": ""
+    },
+    {
+      "name": "whoever speaks of the mark is written over",
+      "file": "packages/cli/src/files/isGenerated.ts",
+      "before": "text.slice(0, HEAD).includes(MARK)",
+      "after": "text.includes(MARK)"
+    },
+    {
+      "name": "a link is passed over in silence",
+      "file": "packages/cli/src/contract/collect.ts",
+      "before": "links: [...links].sort()",
+      "after": "links: []"
+    },
+    {
+      "name": "two names that differ in a big letter are fine",
+      "file": "packages/cli/src/contract/findProblems.ts",
+      "before": "names.get(variable.toLowerCase())",
+      "after": "names.get(variable)"
+    },
+    {
+      "name": "its own files wake the command",
+      "file": "packages/cli/src/command/watchProject.ts",
+      "before": "return text !== null && isGenerated(text);",
+      "after": "return false;"
+    },
+    {
+      "name": "what a schema sends is held as what it takes",
+      "file": "packages/cli/src/lock/compareLocks.ts",
+      "before": "from.sent ?? from.read",
+      "after": "from.read"
+    },
+    {
+      "name": "a rule that nobody can read is not said",
+      "file": "packages/cli/src/lock/findBreaks.ts",
+      "before": "if (known.has(rule)) {",
+      "after": "if (rule !== \"\") {"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "by": ["packages/core/src/tanstack"],
+  "mutants": [
+    {
+      "name": "lost writes are not asked again",
+      "file": "packages/core/src/tanstack/tanstack.ts",
+      "before": "} else {\n          overlay.settle(write, null);\n        }\n\n        askAgain(hashes);",
+      "after": "} else {\n          overlay.settle(write, null);\n return;       }\n\n        askAgain(hashes);"
+    },
+    {
+      "name": "reads are not given up at the end",
+      "file": "packages/core/src/tanstack/tanstack.ts",
+      "before": "        giveUp(hashes);\n\n        if",
+      "after": "        if"
+    },
+    {
+      "name": "a read that lands is not overlaid",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "action.type === \"success\"",
+      "after": "action.type === \"never\""
+    },
+    {
+      "name": "older writes stay over a newer answer",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "!isAboutSame(one, settled)",
+      "after": "true"
+    },
+    {
+      "name": "gone pages stay",
+      "file": "packages/core/src/tanstack/tanstack.ts",
+      "before": "if (change.isGone) {",
+      "after": "if (false) {"
+    },
+    {
+      "name": "other people's cache is patched",
+      "file": "packages/core/src/tanstack/isSameKind.ts",
+      "before": "one.who === other.who && ",
+      "after": ""
+    },
+    {
+      "name": "version ignored",
+      "file": "packages/core/src/tanstack/lay.ts",
+      "before": "holds.version !== undefined &&",
+      "after": "false &&"
+    },
+    {
+      "name": "all fields laid",
+      "file": "packages/core/src/tanstack/lay.ts",
+      "before": "Object.keys(shown).filter(",
+      "after": "Object.keys(fields).filter("
+    },
+    {
+      "name": "refetchOnReconnect missing",
+      "file": "packages/core/src/tanstack/createShared.ts",
+      "before": "refetchOnReconnect: true,",
+      "after": ""
+    },
+    {
+      "name": "networkMode online",
+      "file": "packages/core/src/tanstack/createShared.ts",
+      "before": "networkMode: \"always\"",
+      "after": "networkMode: \"online\" as never"
+    },
+    {
+      "name": "asked as somebody else",
+      "file": "packages/core/src/tanstack/askOrThrow.ts",
+      "before": "  const nothing = createStopped(\"offline\").said;\n\n  if (client.who() !== who) {",
+      "after": "  const nothing = createStopped(\"offline\").said;\n\n  if (Date.now() < 0) {"
+    },
+    {
+      "name": "base is not kept",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "    said.set(query, { data: base, shown: data });\n",
+      "after": ""
+    },
+    {
+      "name": "overlay never stops listening",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "        stop();",
+      "after": ""
+    },
+    {
+      "name": "heard does not give up",
+      "file": "packages/core/src/tanstack/tanstack.ts",
+      "before": "    giveUp(hashes);\n    askAgain(hashes);",
+      "after": "    askAgain(hashes);"
+    },
+    {
+      "name": "reading ones of the same thing are not given up",
+      "file": "packages/core/src/tanstack/tanstack.ts",
+      "before": "...findReading(write)",
+      "after": ""
+    },
+    {
+      "name": "a refused write is not taken back",
+      "file": "packages/core/src/tanstack/tanstack.ts",
+      "before": "overlay.settle(write, null);",
+      "after": ""
+    },
+    {
+      "name": "a field that did not come is emptied",
+      "file": "packages/core/src/tanstack/lay.ts",
+      "before": "fields[name] !== undefined && fields[name] !== shown[name]",
+      "after": "fields[name] !== shown[name]"
+    },
+    {
+      "name": "two people share a cache",
+      "file": "packages/core/src/tanstack/createShared.ts",
+      "before": "[\"accord\", who, path, as, input]",
+      "after": "[\"accord\", path, as, input]"
+    },
+    {
+      "name": "the answer of a write is not shown",
+      "file": "packages/core/src/tanstack/tanstack.ts",
+      "before": "overlay.settle(write, ending.value);",
+      "after": "overlay.settle(write, null);"
+    },
+    {
+      "name": "a refusal stands behind what was there before",
+      "file": "packages/core/src/tanstack/view.ts",
+      "before": "if (data !== undefined && refusal?.isPassing !== false) {",
+      "after": "if (data !== undefined) {"
+    },
+    {
+      "name": "nobody hears that it is old",
+      "file": "packages/core/src/tanstack/view.ts",
+      "before": "isOld: refusal !== null",
+      "after": "isOld: false"
+    },
+    {
+      "name": "a thing that is about to go comes back",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "    // The later one was only quicker. The thing is still about to go.\n    return [one];",
+      "after": "    return [];"
+    },
+    {
+      "name": "what a later write did not mean is forgotten",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "return [{ ...one, value: rest }];",
+      "after": "return [];"
+    },
+    {
+      "name": "a read that is given up brings back what is over",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": " && known.shown !== query.state.data",
+      "after": " && query.queryHash === \"\""
+    },
+    {
+      "name": "what is shown early counts as asked",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "query.setState({ data, isInvalidated: true });",
+      "after": "query.setState({ data });"
+    },
+    {
+      "name": "a screen that was told is a read that was given up",
+      "file": "packages/core/src/tanstack/createOverlay.ts",
+      "before": "if (action === undefined || holding === null) {\n        // Without an action it is only a screen that was told, and what became of the data comes after it.\n        return;\n      }\n\n      const known = said.get(query);\n\n      if (action.type === \"success\"",
+      "after": "if (holding === null) {\n        // Without an action it is only a screen that was told, and what became of the data comes after it.\n        return;\n      }\n\n      const known = said.get(query);\n\n      if (action?.type === \"success\""
+    }
+  ]
+}

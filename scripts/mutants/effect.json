@@ -1,0 +1,101 @@
+{
+  "by": ["packages/core/src/effect"],
+  "mutants": [
+    {
+      "name": "stopping does not wait",
+      "file": "packages/core/src/effect/goOut.ts",
+      "before": "        return Promise.allSettled([asked]);",
+      "after": "        return Promise.resolve([]);"
+    },
+    {
+      "name": "stopping does not stop",
+      "file": "packages/core/src/effect/goOut.ts",
+      "before": "        stop.abort();\n",
+      "after": ""
+    },
+    {
+      "name": "the services of a guard are lost",
+      "file": "packages/core/src/effect/toHalf.ts",
+      "before": "Context.add(context, service, gives)",
+      "after": "Context.add(place.context, service, gives)"
+    },
+    {
+      "name": "a stopped request is reported",
+      "file": "packages/core/src/effect/goOn.ts",
+      "before": "signal.aborted && Cause.hasInterruptsOnly(exit.cause)",
+      "after": "!signal.aborted && Cause.hasInterruptsOnly(exit.cause)"
+    },
+    {
+      "name": "work that interrupts itself is silent",
+      "file": "packages/core/src/effect/goOn.ts",
+      "before": "signal.aborted && Cause.hasInterruptsOnly(exit.cause)",
+      "after": "Cause.hasInterruptsOnly(exit.cause)"
+    },
+    {
+      "name": "an unknown failure is an answer",
+      "file": "packages/core/src/effect/toHandler.ts",
+      "before": "(reason): unknown => new Failed(reason)",
+      "after": "(reason): unknown => reason"
+    },
+    {
+      "name": "a refusal breaks",
+      "file": "packages/core/src/effect/toHalf.ts",
+      "before": "(refusal) => Effect.succeed(refusal)",
+      "after": "(refusal) => Effect.die(refusal)"
+    },
+    {
+      "name": "the refusal of a plain guard is an answer",
+      "file": "packages/core/src/effect/fromPlain.ts",
+      "before": "return Effect.fail(said);",
+      "after": "return Effect.die(said);"
+    },
+    {
+      "name": "the client that goes away is not heard",
+      "file": "packages/core/src/effect/toPromise.ts",
+      "before": "asked.signal === undefined ? {} : { signal: asked.signal }",
+      "after": "{}"
+    },
+    {
+      "name": "the time is not kept",
+      "file": "packages/core/src/effect/inTime.ts",
+      "before": "duration: long",
+      "after": "duration: long * 1000"
+    },
+    {
+      "name": "changed is not waited for",
+      "file": "packages/core/src/effect/serve.ts",
+      "before": "    changed: (saved, { context }) =>\n      goOn({ context, signal: new AbortController().signal }, changed(saved)),",
+      "after": "    changed: (saved, { context }) => {\n      goOn({ context, signal: new AbortController().signal }, changed(saved)).catch(() => {});\n    },"
+    },
+    {
+      "name": "every guard writes into the same service",
+      "file": "packages/core/src/effect/toService.ts",
+      "before": "`accord/given/${name}`",
+      "after": "`accord/given/${name.slice(0, 0)}`"
+    },
+    {
+      "name": "another who for once",
+      "file": "packages/core/src/effect/keep.ts",
+      "before": "who: () => id",
+      "after": "who: () => \"\""
+    },
+    {
+      "name": "refuseWith refuses the wrong guard",
+      "file": "packages/core/src/effect/refuseWith.ts",
+      "before": "[force.guard]",
+      "after": "[`${force.guard}s`]"
+    },
+    {
+      "name": "what Failed says is not checked",
+      "file": "packages/core/src/server/sealWork.ts",
+      "before": "sealFailure(operation.fails, said.cause) ??",
+      "after": "sealFailure([], said.cause) ??"
+    },
+    {
+      "name": "whoever goes away takes the news along",
+      "file": "packages/core/src/effect/serve.ts",
+      "before": "    changed: (saved, { context }) =>\n      goOn({ context, signal: new AbortController().signal }, changed(saved)),",
+      "after": "    changed: (saved, place) => goOn(place, changed(saved)),"
+    }
+  ]
+}

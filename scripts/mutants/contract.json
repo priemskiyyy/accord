@@ -1,0 +1,122 @@
+{
+  "by": ["packages/core/src/contract"],
+  "mutants": [
+    {
+      "name": "a write below changes nothing above",
+      "file": "packages/core/src/contract/utils/touches.ts",
+      "before": "inner === outer || inner.startsWith(`${outer}.`)",
+      "after": "inner === outer"
+    },
+    {
+      "name": "what is gone leaves everything below it",
+      "file": "packages/core/src/contract/utils/touches.ts",
+      "before": "if (isGone && isIn(read, written)) {",
+      "after": "if (false) {"
+    },
+    {
+      "name": "`from` is not read",
+      "file": "packages/core/src/contract/utils/touches.ts",
+      "before": "[read, ...query.from]",
+      "after": "[read]"
+    },
+    {
+      "name": "an open value is any text",
+      "file": "packages/core/src/contract/types/OpenSchema.ts",
+      "before": "  Value | \"unknown\",\n  Value | \"unknown\"",
+      "after": "  string,\n  string",
+      "by": "types"
+    },
+    {
+      "name": "an operation begins without a door",
+      "file": "packages/core/src/contract/types/internal/CheckedNeeds.ts",
+      "before": "Door[\"isDoor\"] extends true",
+      "after": "Door[\"isDoor\"] extends boolean",
+      "by": "types"
+    },
+    {
+      "name": "a guard that follows another may stand before it",
+      "file": "packages/core/src/contract/types/internal/CheckedNeeds.ts",
+      "before": "[Extract<Rest[number][\"name\"], Head[\"follows\"][number]>] extends [never]",
+      "after": "[never] extends [never]",
+      "by": "types"
+    },
+    {
+      "name": "a guard for a request stands at a query",
+      "file": "packages/core/src/contract/types/internal/CheckedNeeds.ts",
+      "before": "K extends NonNullable<Head[\"only\"]>",
+      "after": "K extends K",
+      "by": "types"
+    },
+    {
+      "name": "a guard reads what the input has not",
+      "file": "packages/core/src/contract/types/internal/CheckedNeeds.ts",
+      "before": "Input extends ReadBy<Head>",
+      "after": "Input extends Input",
+      "by": "types"
+    },
+    {
+      "name": "a guard stands there twice",
+      "file": "packages/core/src/contract/types/internal/CheckedNeeds.ts",
+      "before": "Head[\"name\"] extends Seen",
+      "after": "Head[\"name\"] extends never",
+      "by": "types"
+    },
+    {
+      "name": "a guard stands without the one that it needs",
+      "file": "packages/core/src/contract/types/internal/CheckedNeeds.ts",
+      "before": "[Exclude<Head[\"after\"][number], Seen>] extends [never]",
+      "after": "[never] extends [never]",
+      "by": "types"
+    },
+    {
+      "name": "`holds` names a field that is not there",
+      "file": "packages/core/src/contract/types/internal/HoldsFor.ts",
+      "before": "id: FieldOf<Item, string | number>;",
+      "after": "id: string;",
+      "by": "types"
+    },
+    {
+      "name": "a door reads the input",
+      "file": "packages/core/src/contract/utils/guard.ts",
+      "before": "if (isDoor && reads !== null) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "nobody asks for a door at runtime",
+      "file": "packages/core/src/contract/utils/createOperation.ts",
+      "before": "if (needs[0]?.isDoor !== true) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a new value of an open one is refused",
+      "file": "packages/core/src/contract/zod/open.ts",
+      "before": "z.string().transform(UNKNOWN.read)",
+      "after": "z.literal(UNKNOWN.value)"
+    },
+    {
+      "name": "`soon` shows a field that no answer has",
+      "file": "packages/core/src/contract/types/internal/CheckedSoon.ts",
+      "before": "]?: never;",
+      "after": "]?: unknown;",
+      "by": "types"
+    },
+    {
+      "name": "a check behind a change is not said",
+      "file": "packages/core/src/contract/zod/nameChecks.ts",
+      "before": "side === \"read\" ? checks.slice(0, last + 1) : checks",
+      "after": "side === \"read\" ? [] : checks"
+    },
+    {
+      "name": "only the last format is known",
+      "file": "packages/core/src/contract/zod/nameChecks.ts",
+      "before": "    ...nameFormats(checks),\n",
+      "after": ""
+    },
+    {
+      "name": "a change that refuses is only a change",
+      "file": "packages/core/src/contract/zod/nameTransform.ts",
+      "before": "change.length < 2",
+      "after": "change.length < 9"
+    }
+  ]
+}

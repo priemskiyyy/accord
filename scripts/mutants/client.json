@@ -1,0 +1,144 @@
+{
+  "by": ["packages/core/src/client", "packages/core/src/react"],
+  "mutants": [
+    {
+      "name": "another key each try",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "            ...init,\n",
+      "after": "            ...init, headers: { ...init.headers, accord: toHeader({ once: { key: createKey() } }) },\n"
+    },
+    {
+      "name": "everything is sent again",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "isSafeTwice(operation) ? TRIES : 1",
+      "after": "TRIES"
+    },
+    {
+      "name": "an aborted one is asked again",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "signal?.aborted === true || who() !== asker",
+      "after": "who() !== asker"
+    },
+    {
+      "name": "the header is plain JSON",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "all.set(\"accord\", toHeader(sent))",
+      "after": "all.set(\"accord\", JSON.stringify(sent))"
+    },
+    {
+      "name": "underWay is final",
+      "file": "packages/core/src/client/judge.ts",
+      "before": "ending: { kind: \"lost\" }, isPassing: true",
+      "after": "ending: { kind: \"lost\" }, isPassing: false"
+    },
+    {
+      "name": "404 of a proxy is asked again",
+      "file": "packages/core/src/client/judge.ts",
+      "before": "http >= 500",
+      "after": "http >= 400"
+    },
+    {
+      "name": "unknown failure goes to the screen",
+      "file": "packages/core/src/client/readAnswer.ts",
+      "before": "if (known === undefined) {",
+      "after": "if (known === undefined) { return refuse({ status: body.status });"
+    },
+    {
+      "name": "extra fields of a failure arrive",
+      "file": "packages/core/src/client/readAnswer.ts",
+      "before": "{ ...read.value, status: known.code }",
+      "after": "{ ...body, status: known.code }"
+    },
+    {
+      "name": "an answer that does not fit goes on",
+      "file": "packages/core/src/client/readAnswer.ts",
+      "before": "    if (!read.isRead) {\n      return createStopped(\"unknown\", \"answer\");\n    }",
+      "after": "    if (!read.isRead) {\n      return refuse({ status: \"ok\", value: body[\"value\"] });\n    }"
+    },
+    {
+      "name": "the deadline forgets the outer signal",
+      "file": "packages/core/src/client/runInTime.ts",
+      "before": "  outer?.addEventListener(\"abort\", giveUp);\n",
+      "after": ""
+    },
+    {
+      "name": "input is sent unchecked",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "if (checked.status !== \"ok\") {\n        return checked;\n      }",
+      "after": ""
+    },
+    {
+      "name": "hook gives a new function each time",
+      "file": "packages/core/src/react/useSend.ts",
+      "before": "[client, ref, sender, told, isSending]",
+      "after": "[client, ref, sender, told, isSending, {}]"
+    },
+    {
+      "name": "useOne asks with null",
+      "file": "packages/core/src/react/useOne.ts",
+      "before": "enabled: isAsked",
+      "after": "enabled: true"
+    },
+    {
+      "name": "next part failing hides the list",
+      "file": "packages/core/src/react/usePages.ts",
+      "before": "error: isFetchNextPageError ? null : error",
+      "after": "error"
+    },
+    {
+      "name": "isSending is stuck",
+      "file": "packages/core/src/react/createSender.ts",
+      "before": "        add(-1);\n",
+      "after": ""
+    },
+    {
+      "name": "`once` does not make it safe",
+      "file": "packages/core/src/contract/utils/isSafeTwice.ts",
+      "before": "  twice === \"harmless\" ||\n  needs.some(({ name }) => name === \"once\");",
+      "after": "  twice === \"harmless\" || needs.length < 0;"
+    },
+    {
+      "name": "what was shown early stays",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "      end(ending);\n",
+      "after": "      void end;\n      void ending;\n",
+      "by": ["packages/core/src/tanstack"]
+    },
+    {
+      "name": "nobody hears of a refusal in one place",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "const run = async () => act(said);",
+      "after": "const run = async () => {};"
+    },
+    {
+      "name": "the next try goes out as somebody else",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "signal?.aborted === true || who() !== asker",
+      "after": "signal?.aborted === true"
+    },
+    {
+      "name": "a refusal of one person is told to the next one",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "if (who() === asker) {",
+      "after": "if (path !== \"\") {"
+    },
+    {
+      "name": "headers that never come hold everything up",
+      "file": "packages/core/src/client/runInTime.ts",
+      "before": "await Promise.race([gone, run(deadline.signal)])",
+      "after": "await run(deadline.signal)"
+    },
+    {
+      "name": "a screen is drawn again for what it does not show",
+      "file": "packages/core/src/react/createSender.ts",
+      "before": "isWatched && count > 0",
+      "after": "count > 0"
+    },
+    {
+      "name": "a header that cannot be sent goes out all the same",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "    const all = new Headers(await headers());\n",
+      "after": "    const own = await headers();\n    const all = new Headers();\n\n    for (const [name, value] of Object.entries(own)) {\n      all.set(name, toHeader(value));\n    }\n"
+    }
+  ]
+}

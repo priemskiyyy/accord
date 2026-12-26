@@ -1,0 +1,173 @@
+{
+  "by": ["packages/postgres/src"],
+  "mutants": [
+    {
+      "name": "a refusal is saved",
+      "file": "packages/postgres/src/store/createStore.ts",
+      "before": "if (!isDone(answer)) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a lost commit is an error, though it was saved",
+      "file": "packages/postgres/src/store/createStore.ts",
+      "before": "if (had === undefined) {\n            throw error;",
+      "after": "if (had !== undefined) {\n            throw error;"
+    },
+    {
+      "name": "the lock timeout of the app is not given back",
+      "file": "packages/postgres/src/store/claimKey.ts",
+      "before": "await setLockTimeout(typeof own === \"string\" ? own : \"0\");",
+      "after": ""
+    },
+    {
+      "name": "the key is not inserted first, only looked up",
+      "file": "packages/postgres/src/store/claimKey.ts",
+      "before": "on conflict (key) do nothing returning",
+      "after": "on conflict (key) do update set input = excluded.input returning"
+    },
+    {
+      "name": "waiting too long is an error",
+      "file": "packages/postgres/src/store/claimKey.ts",
+      "before": "if (isInTheWay(error)) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "limit lets one more in",
+      "file": "packages/postgres/src/store/countOne.ts",
+      "before": "had.used < $3::float8",
+      "after": "had.used <= $3::float8"
+    },
+    {
+      "name": "limit counts on in the next minute",
+      "file": "packages/postgres/src/store/countOne.ts",
+      "before": "used = case when ${IS_SAME} then had.used + 1 else 1 end",
+      "after": "used = had.used + 1"
+    },
+    {
+      "name": "no gate before the pool",
+      "file": "packages/postgres/src/store/createGate.ts",
+      "before": "if (inside < most) {",
+      "after": "if (inside < 1000) {"
+    },
+    {
+      "name": "the gate loses a place",
+      "file": "packages/postgres/src/store/createGate.ts",
+      "before": "waiting.delete(next);\n    next();",
+      "after": "waiting.delete(next);\n    inside -= 1;\n    next();"
+    },
+    {
+      "name": "limits that are over stay",
+      "file": "packages/postgres/src/store/forgetOld.ts",
+      "before": "where until <= now()",
+      "after": "where until <= now() - interval '1 day'"
+    },
+    {
+      "name": "a broken connection goes back into the pool",
+      "file": "packages/postgres/src/pg/pg.ts",
+      "before": "client.release(!isTakenBack);",
+      "after": "client.release();"
+    },
+    {
+      "name": "nobody listens to the pool of pg",
+      "file": "packages/postgres/src/pg/pg.ts",
+      "before": "  listen(pool);\n",
+      "after": ""
+    },
+    {
+      "name": "drizzle leaves the connection open",
+      "file": "packages/postgres/src/drizzle/closeConnection.ts",
+      "before": "if (isFromPool && typeof end === \"function\") {",
+      "after": "if (isFromPool && typeof end === \"number\") {"
+    },
+    {
+      "name": "nobody locks the transaction",
+      "file": "packages/postgres/src/store/runLocked.ts",
+      "before": "    } finally {\n      lock();\n\n",
+      "after": "    } finally {\n"
+    },
+    {
+      "name": "nobody looks whether it is whole",
+      "file": "packages/postgres/src/store/runLocked.ts",
+      "before": "      assertWhole();\n",
+      "after": ""
+    },
+    {
+      "name": "the client below Drizzle stays open",
+      "file": "packages/postgres/src/drizzle/guardClient.ts",
+      "before": "        lock();\n\n        return Reflect.apply(release",
+      "after": "        return Reflect.apply(release"
+    },
+    {
+      "name": "the client below Drizzle is not guarded",
+      "file": "packages/postgres/src/drizzle/drizzle.ts",
+      "before": "const lock = guardClient(transaction);",
+      "after": "const lock = () => {};"
+    },
+    {
+      "name": "the client below Drizzle is locked before commit",
+      "file": "packages/postgres/src/drizzle/guardClient.ts",
+      "before": "  Reflect.set(session, \"client\", own);\n\n  return () => {};",
+      "after": "  Reflect.set(session, \"client\", own);\n\n  return lock;"
+    },
+    {
+      "name": "a savepoint inside is not guarded",
+      "file": "packages/postgres/src/store/lockTransaction.ts",
+      "before": "            guard(inner),",
+      "after": "            inner,"
+    },
+    {
+      "name": "a part at work is not counted",
+      "file": "packages/postgres/src/store/lockTransaction.ts",
+      "before": "state.partsAtWork += 1;",
+      "after": "state.partsAtWork += 0;"
+    },
+    {
+      "name": "a caught rollback is not seen",
+      "file": "packages/postgres/src/store/lockTransaction.ts",
+      "before": "state.isRolledBack = true;",
+      "after": "state.isRolledBack = false;"
+    },
+    {
+      "name": "nobody locks when the client gives up",
+      "file": "packages/postgres/src/store/runLocked.ts",
+      "before": "    for (const lock of locks) {\n      lock();\n    }",
+      "after": "    // nothing"
+    },
+    {
+      "name": "a client that gave up hears that the work is done",
+      "file": "packages/postgres/src/store/runLocked.ts",
+      "before": "      if (state.isGivenUp) {\n        await beSilent();\n      }\n    }\n  };\n\n  const runUntil",
+      "after": "    }\n  };\n\n  const runUntil"
+    },
+    {
+      "name": "a kept answer is given to another input",
+      "file": "packages/core/src/server/readKept.ts",
+      "before": "if (row[\"input\"] !== input) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "two that have met are an error",
+      "file": "packages/postgres/src/store/retry.ts",
+      "before": "if (!readCodes(error).includes(CROSSED)) {",
+      "after": "if (readCodes(error).length > 0) {"
+    },
+    {
+      "name": "a late question opens the minute before",
+      "file": "packages/postgres/src/store/countOne.ts",
+      "before": "had.until between excluded.until and excluded.until + $2::float8 * interval '1 millisecond'",
+      "after": "had.until = excluded.until"
+    },
+    {
+      "name": "work that has saved by itself is saved as ours",
+      "file": "packages/postgres/src/store/saveAnswer.ts",
+      "before": "txid_current()::text = $3",
+      "after": "$3::text is not null"
+    },
+    {
+      "name": "a refusal after a commit of the work is fine",
+      "file": "packages/postgres/src/store/expectOwn.ts",
+      "before": "if (rows[0]?.[\"own\"] !== own) {",
+      "after": "if (rows[0]?.[\"own\"] === undefined) {"
+    }
+  ]
+}

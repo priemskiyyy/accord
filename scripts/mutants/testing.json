@@ -1,0 +1,251 @@
+{
+  "by": ["packages/core/src/testing"],
+  "mutants": [
+    {
+      "name": "what is gone comes back",
+      "file": "packages/core/src/testing/mock/createShelf.ts",
+      "before": "      gone.add(toName(kept.kind, kept.id));\n",
+      "after": ""
+    },
+    {
+      "name": "two things with one id",
+      "file": "packages/core/src/testing/mock/createShelf.ts",
+      "before": "find(held.kind, id) === undefined && ",
+      "after": ""
+    },
+    {
+      "name": "a list of somebody else",
+      "file": "packages/core/src/testing/mock/answerMany.ts",
+      "before": "        hasAll(one.under, under) &&\n",
+      "after": ""
+    },
+    {
+      "name": "a page begins with the last one again",
+      "file": "packages/core/src/testing/mock/answerMany.ts",
+      "before": "at > from",
+      "after": "at >= from"
+    },
+    {
+      "name": "a list that says less than there is",
+      "file": "packages/core/src/testing/mock/answerMany.ts",
+      "before": "rest.length === items.length ? null",
+      "after": "true ? null"
+    },
+    {
+      "name": "each list begins anew",
+      "file": "packages/core/src/testing/mock/createThings.ts",
+      "before": "    begun.add(place);\n",
+      "after": ""
+    },
+    {
+      "name": "a query says something else each time",
+      "file": "packages/core/src/testing/mock/createThings.ts",
+      "before": "operation.kind === \"query\" && others.has(place)",
+      "after": "false"
+    },
+    {
+      "name": "a refusal is kept for the key",
+      "file": "packages/core/src/testing/mock/createOnce.ts",
+      "before": "first?.http === 200",
+      "after": "first !== undefined"
+    },
+    {
+      "name": "the version stays",
+      "file": "packages/core/src/testing/mock/answerOne.ts",
+      "before": "grow(before[held.version])",
+      "after": "before[held.version]"
+    },
+    {
+      "name": "a wrong answer of a test goes out",
+      "file": "packages/core/src/testing/mock/readSaid.ts",
+      "before": "  if (!read.isRead) {",
+      "after": "  if (false as boolean && !read.isRead) {"
+    },
+    {
+      "name": "`times` is not counted",
+      "file": "packages/core/src/testing/createMockApi.ts",
+      "before": "    answer.times -= 1;\n",
+      "after": ""
+    },
+    {
+      "name": "reset forgets the answers",
+      "file": "packages/core/src/testing/createMockApi.ts",
+      "before": "      answers.clear();\n",
+      "after": ""
+    },
+    {
+      "name": "gone is not 404",
+      "file": "packages/core/src/testing/createMockApi.ts",
+      "before": "if (!isLost || failure === undefined)",
+      "after": "if (failure === undefined || true)"
+    },
+    {
+      "name": "writes that differ are the same",
+      "file": "packages/core/src/testing/stress/createWitness.ts",
+      "before": "before !== undefined && !isAlike(before, fields)",
+      "after": "false"
+    },
+    {
+      "name": "both see it, and nobody says so",
+      "file": "packages/core/src/testing/stress/createWitness.ts",
+      "before": "before.who !== who && !isPublic",
+      "after": "before.who !== who && isPublic"
+    },
+    {
+      "name": "`shared` is not asked",
+      "file": "packages/core/src/testing/stress/createWitness.ts",
+      "before": " && !isPublic",
+      "after": ""
+    },
+    {
+      "name": "older after newer",
+      "file": "packages/core/src/testing/stress/createWitness.ts",
+      "before": "if (isNewer(known?.version, version))",
+      "after": "if (false)"
+    },
+    {
+      "name": "compares with what came meanwhile",
+      "file": "packages/core/src/testing/stress/createWitness.ts",
+      "before": ".filter(({ at }) => at <= asked)",
+      "after": ""
+    },
+    {
+      "name": "waits for ever",
+      "file": "packages/core/src/testing/stress/createAsk.ts",
+      "before": "if (answer === null) {",
+      "after": "if (answer === null && patience < 0) {"
+    },
+    {
+      "name": "what broke is fine",
+      "file": "packages/core/src/testing/stress/createAsk.ts",
+      "before": "body.status === \"broken\"",
+      "after": "body.status === \"brokn\""
+    },
+    {
+      "name": "nobody sends twice",
+      "file": "packages/core/src/testing/stress/runDevice.ts",
+      "before": "isSafe && chance.is(HURRY) ? [0, 1] : [0]",
+      "after": "[0]"
+    },
+    {
+      "name": "an unsafe one is sent again",
+      "file": "packages/core/src/testing/stress/runDevice.ts",
+      "before": "(isSafe ? TRIES : 1)",
+      "after": "TRIES"
+    },
+    {
+      "name": "all begin with the same seed",
+      "file": "packages/core/src/testing/stress/runStress.ts",
+      "before": "createChance(seed * 1_000 + asker.device)",
+      "after": "createChance(seed * 1_000)"
+    },
+    {
+      "name": "the seed is not used",
+      "file": "packages/core/src/testing/stress/runStress.ts",
+      "before": "createChance(seed * 1_000 + asker.device)",
+      "after": "createChance(asker.device)"
+    },
+    {
+      "name": "nothing is lost at the end",
+      "file": "packages/core/src/testing/stress/findLost.ts",
+      "before": "listMissing(operation).includes(said.status)",
+      "after": "said.status === \"\""
+    },
+    {
+      "name": "gone with its folder is lost",
+      "file": "packages/core/src/testing/stress/findLost.ts",
+      "before": "![...from, ...findLeaves(fields).map(({ value }) => value)].some(\n            witness.isGone,\n          )",
+      "after": "from.length > -1 && fields !== null"
+    },
+    {
+      "name": "the 95th is the half",
+      "file": "packages/core/src/testing/stress/measure.ts",
+      "before": "find(0.95)",
+      "after": "find(0.5)"
+    },
+    {
+      "name": "worlds stay open",
+      "file": "packages/core/src/testing/attack/createOpen.ts",
+      "before": "      await close();\n\n      const world",
+      "after": "      const world"
+    },
+    {
+      "name": "the check is not asked",
+      "file": "packages/core/src/testing/stress/runStress.ts",
+      "before": "for (const text of await check(world))",
+      "after": "for (const text of [\"\"].slice(1))"
+    },
+    {
+      "name": "an address of a server keeps its dots",
+      "file": "packages/core/src/testing/remote.ts",
+      "before": "path.replaceAll(\".\", \"/\")",
+      "after": "path"
+    },
+    {
+      "name": "`remote` forgets what the guards send",
+      "file": "packages/core/src/testing/remote.ts",
+      "before": "    headers.set(\"accord\", toHeader(sent));\n",
+      "after": ""
+    },
+    {
+      "name": "`remote` throws when the network is gone",
+      "file": "packages/core/src/testing/remote.ts",
+      "before": "      return {\n        http: 503,",
+      "after": "      if (error !== null) {\n        throw error;\n      }\n\n      return {\n        http: 503,"
+    },
+    {
+      "name": "an answer without a status goes on",
+      "file": "packages/core/src/client/readBody.ts",
+      "before": "if (typeof status !== \"string\") {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "a trial forgets the order of the command",
+      "file": "packages/core/src/testing/createTrial.ts",
+      "before": "runStress(api, merge(options, more))",
+      "after": "runStress(api, options)"
+    },
+    {
+      "name": "an unknown name in `only` asks nothing",
+      "file": "packages/core/src/testing/choose.ts",
+      "before": "if (lost !== undefined) {",
+      "after": "if (Date.now() < 0) {"
+    },
+    {
+      "name": "undefined takes away what the trial says",
+      "file": "packages/core/src/testing/createTrial.ts",
+      "before": ".filter(([, value]) => value !== undefined)",
+      "after": ".filter(() => true)"
+    },
+    {
+      "name": "a guard that nobody has seen refuse is fine",
+      "file": "packages/core/src/testing/attack/laws/guardsRefuse.ts",
+      "before": "if (isAboutPerson(guard) && isFirst(name)) {",
+      "after": "if (name === \"\") {"
+    },
+    {
+      "name": "a guard lets in whom it has to refuse",
+      "file": "packages/core/src/testing/attack/laws/guardsRefuse.ts",
+      "before": "if (!allowed.includes(body.status)) {",
+      "after": "if (name === \"\") {"
+    },
+    {
+      "name": "the other kinds of a union are not tried",
+      "file": "packages/core/src/testing/attack/createOther.ts",
+      "before": " ...listKinds(shape),",
+      "after": ""
+    },
+    {
+      "name": "the mock decides before it is let go",
+      "file": "packages/core/src/testing/createMockApi.ts",
+      "before": "    await gates.pass(path);\n\n    // Whoever had to wait hears what is true at the end of it.\n    const said = decide(path, input.value);",
+      "after": "    const said = decide(path, input.value);\n\n    await gates.pass(path);"
+    },
+    {
+      "name": "seeds beside each other begin alike",
+      "file": "packages/core/src/testing/createChance.ts",
+      "before": "step < WARM_UP",
+      "after": "step < 0"
+    }
+  ]
+}
