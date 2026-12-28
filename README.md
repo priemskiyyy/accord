@@ -9,7 +9,7 @@
 - **An old app goes on working.** `accord check` compares the contract with the one that people have, and shows a value that would break them.
 - **What types cannot see is found by a tool.** `accord attack` asks as a neighbour, `accord stress` asks with many devices at the same moment.
 
-Nothing has been published yet. [Getting started](docs/getting-started.md) goes from nothing to a screen, and [what it does not do](docs/limits.md) is worth reading before you decide.
+[Getting started](docs/getting-started.md) goes from nothing to a screen, and [what it does not do](docs/limits.md) is worth reading before you decide.
 
 ## Say what there is
 

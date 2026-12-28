@@ -7,7 +7,7 @@ description: "From nothing to a screen: a contract, a server, a client and an at
 
 You need Node 22.18 or newer for the command, TypeScript 6 or newer with `strict`, and Zod 4.6.6 or newer. This guide builds a small shop. All of it lies in [`examples/shop`](https://github.com/priemskiyyy/accord/tree/main/examples/shop), and the same contract runs on a phone in [`examples/expo`](https://github.com/priemskiyyy/accord/tree/main/examples/expo).
 
-Nothing has been published yet. Once it is, this installs what the guide uses:
+This installs what the guide uses:
 
 ```sh
 npm install @priemskiyyy/accord zod hono @hono/node-server react @tanstack/react-query ts-pattern
