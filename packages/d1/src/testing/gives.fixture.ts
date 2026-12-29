@@ -1,4 +1,4 @@
-import type { D1Tx } from "@priemskiyyy/d1";
+import type { D1Tx } from "src/types/D1Tx";
 
 export type Reader = { id: string };
 

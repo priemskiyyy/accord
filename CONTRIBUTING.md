@@ -25,7 +25,6 @@ The tests of the PostgreSQL store need a server. They take the one in `DATABASE_
 | `scripts`                     | the checks of the repository                                            |
 | `docs`                        | the site                                                                |
 | `tools/typescript-7`          | the second compiler                                                     |
-| `tools/d1`                    | stands for `@priemskiyyy/d1` until that exists                          |
 | `vendor`                      | siblings that npm does not have yet, packed                             |
 
 Imports inside a package start with `src/`. Package roots list their exports one by one, and no other file re-exports anything. The core stays free of ts-pattern and of Effect's `Match`: only `src/effect` imports Effect, only `src/react` and `src/tanstack` import React and TanStack Query, and only `src/contract/zod` and `src/guards` import Zod.

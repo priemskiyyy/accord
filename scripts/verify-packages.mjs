@@ -48,6 +48,7 @@ const NEIGHBOURS = {
     "@types/react",
   ],
   "examples/shop": ["@hono/node-server"],
+  "packages/d1": ["miniflare"],
   "packages/postgres": ["drizzle-orm", "kysely", "pg"],
 };
 
@@ -243,9 +244,6 @@ try {
     return tarball;
   });
 
-  // It stands for `@priemskiyyy/d1`, which npm does not have yet.
-  const d1 = pack(path.join(workspace, "tools/d1"), path.join(consumer, "d1"));
-
   // The shop as it is, but for what makes it a part of this workspace.
   cpSync(path.join(workspace, "examples/shop"), consumer, {
     recursive: true,
@@ -278,10 +276,9 @@ try {
     "--offline",
     "--no-audit",
     "--no-fund",
-    // The stand-in has no version that anybody asks for.
+    // The neighbours are links into the store of pnpm, and npm breaks when it looks for the peers of those.
     "--legacy-peer-deps",
     ...tarballs,
-    d1.tarball,
     ...neighbours,
   ]);
 
@@ -310,9 +307,15 @@ try {
     "ok hello Ada | invalid name | stopped offline | 200 | nothing found",
   );
 
+  cpSync(
+    path.join(workspace, "scripts/consumer/d1.ts"),
+    path.join(consumer, "d1.ts"),
+  );
+  assert.equal(run("node", ["d1.ts"]).trim(), "again, done | 1 row");
+
   // Two projects, because the shop says for all of its files which answers no screen ever sees.
   const projects = [
-    ["plain.ts"],
+    ["plain.ts", "d1.ts"],
     ["accord.trial.ts", "src/**/*.ts", "src/web/*.tsx"],
   ].flatMap((include) =>
     [true, false].map((exactOptionalPropertyTypes) => ({

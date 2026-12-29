@@ -1,9 +1,11 @@
 import type { D1 } from "src/types/D1";
-import type { D1Options } from "src/types/D1Options";
 import type { D1Statement } from "src/types/D1Statement";
 import type { D1Tx } from "src/types/D1Tx";
 
 const FASTER = "somebody_was_faster";
+
+/** How long it is tried again while others are faster, in milliseconds. */
+const PATIENCE = 15_000;
 
 const wait = (long: number) =>
   new Promise<void>((done) => {
@@ -30,7 +32,7 @@ const collect = (db: D1) => {
   const assertOpen = () => {
     if (state.isOver) {
       throw new Error(
-        "This transaction is over. Did something in it miss an `await`?",
+        "Accord: this transaction is over. Did something in the work miss an `await`?",
       );
     }
   };
@@ -38,32 +40,11 @@ const collect = (db: D1) => {
   const tx: D1Tx = {
     run: (...all) => {
       assertOpen();
-
-      for (const one of all) {
-        if ("toSQL" in one) {
-          const { sql, params } = one.toSQL();
-
-          writes.push(db.prepare(sql).bind(...params));
-        } else {
-          writes.push(one);
-        }
-      }
+      writes.push(...all);
     },
     check: (question, values = []) => {
       assertOpen();
-
-      const { sql, params } =
-        typeof question === "string"
-          ? { sql: question, params: values }
-          : question.toSQL();
-
-      checks.push(db.prepare(toGuard(sql)).bind(...params));
-    },
-    // Accord asks for nothing here, so nothing is kept.
-    memo: (_, make) => {
-      assertOpen();
-
-      return make();
+      checks.push(db.prepare(toGuard(question)).bind(...values));
     },
   };
 
@@ -78,29 +59,28 @@ const collect = (db: D1) => {
 };
 
 /**
- * Your rows, your jobs and your balances, saved together or not at all.
+ * Collects what `run` writes, and saves all of it in one batch at the end, or nothing.
  *
- * D1 has no transaction that waits for you, only a batch. So this one collects writes and sends them at the end. If somebody else changed what a library has read for it, nothing is saved and `run` is called again from its beginning: do nothing in it that must not happen twice.
+ * D1 has no transaction that waits, so nothing is locked while `run` works. When a `check` finds no row any more, nothing is saved, and `run` is called again from its beginning.
  */
-export const transaction = async <Value>(
+export const transaction = async <Result>(
   db: D1,
-  run: (tx: D1Tx) => Promise<Value>,
-  { patience = 15_000 }: D1Options = {},
-): Promise<Value> => {
-  const until = Date.now() + patience;
+  run: (tx: D1Tx) => Promise<Result>,
+): Promise<Result> => {
+  const until = Date.now() + PATIENCE;
 
   for (let turn = 0; ; turn += 1) {
     const { tx, checks, writes, end } = collect(db);
-    const value = await run(tx).finally(end);
+    const result = await run(tx).finally(end);
 
     if (writes.length === 0) {
-      return value;
+      return result;
     }
 
     try {
       await db.batch([...checks, ...writes]);
 
-      return value;
+      return result;
     } catch (error) {
       if (!readText(error).includes(FASTER)) {
         throw error;
@@ -108,7 +88,7 @@ export const transaction = async <Value>(
 
       if (Date.now() > until) {
         throw new Error(
-          `Somebody else was faster for ${patience / 1_000} seconds. Do many change the same thing at once?`,
+          `Accord: somebody else was faster for ${PATIENCE / 1_000} seconds. Do many change the same thing at once?`,
           { cause: error },
         );
       }

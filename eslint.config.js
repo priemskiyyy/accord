@@ -292,7 +292,7 @@ export default tseslint.config(
   restrict(
     ["packages/{postgres,d1}/src/**/*.ts"],
     foreign(
-      "^(src\\u002F|@priemskiyyy\\u002Faccord\\u002F(server|guards|tools)$|@priemskiyyy\\u002Fd1$)",
+      "^(src\\u002F|@priemskiyyy\\u002Faccord\\u002F(server|guards|tools)$)",
       "A store depends on the server of Accord.",
     ),
   ),

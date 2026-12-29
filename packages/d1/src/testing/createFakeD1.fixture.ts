@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
-import type { D1, D1Statement } from "@priemskiyyy/d1";
+import type { D1 } from "src/types/D1";
+import type { D1Statement } from "src/types/D1Statement";
 
 type Mine = { text: string; values: unknown[] };
 

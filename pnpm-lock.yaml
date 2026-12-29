@@ -244,9 +244,6 @@ importers:
       '@priemskiyyy/accord':
         specifier: workspace:*
         version: link:../core
-      '@priemskiyyy/d1':
-        specifier: workspace:*
-        version: link:../../tools/d1
       miniflare:
         specifier: 5.20261217.1
         version: 5.20261217.1(@types/node@22.20.8)
@@ -277,8 +274,6 @@ importers:
       postgres-3:
         specifier: npm:postgres@3.4.11
         version: postgres@3.4.11
-
-  tools/d1: {}
 
   tools/typescript-7:
     devDependencies:
