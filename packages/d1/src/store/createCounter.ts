@@ -1,5 +1,5 @@
-import type { D1 } from "@priemskiyyy/d1";
 import { CLOCK } from "src/store/CLOCK";
+import type { D1 } from "src/types/D1";
 
 // Nobody writes down whether D1 hands over a number as 3 or as 3.0, and 3.0 divides in another way.
 const UNTIL = `(${CLOCK} / cast(?2 as integer) + 1) * cast(?2 as integer)`;

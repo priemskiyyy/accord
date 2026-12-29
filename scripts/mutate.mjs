@@ -59,7 +59,6 @@ const createCopy = (name) => {
     "vitest.config.ts",
     "tsconfig.json",
     "scripts",
-    "tools/d1",
     "vendor",
   ]) {
     cpSync(path.join(workspace, entry), path.join(copy, entry), {

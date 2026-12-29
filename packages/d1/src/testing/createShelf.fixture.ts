@@ -3,10 +3,10 @@ import * as guards from "@priemskiyyy/accord/guards";
 import { keep, serve } from "@priemskiyyy/accord/server";
 import { refuseWith } from "@priemskiyyy/accord/testing";
 import type { World, Force, Samples } from "@priemskiyyy/accord/testing";
-import type { D1 } from "@priemskiyyy/d1";
-import { connect } from "@priemskiyyy/d1";
 import { d1 } from "src/d1";
+import { connect } from "src/store/connect";
 import type { Reader } from "src/testing/gives.fixture";
+import type { D1 } from "src/types/D1";
 import { z } from "zod";
 
 // An app as somebody would write it on D1, where the work may begin again.

@@ -3,7 +3,8 @@ import { testStore } from "@priemskiyyy/accord/testing";
 import { d1 } from "src/d1";
 import { schema } from "src/schema";
 import { createFakeD1 } from "src/testing/createFakeD1.fixture";
-import { describe, expect, test } from "vitest";
+import type { D1Tx } from "src/types/D1Tx";
+import { describe, expect, test, vi } from "vitest";
 
 const DAY = 86_400_000;
 
@@ -152,6 +153,69 @@ test("whoever was slower begins again, and the work is saved once", async () => 
   expect(all.map(({ status }) => status).sort()).toEqual(["again", "done"]);
   expect(runs).toBe(2);
   expect(readRows()).toEqual(["row"]);
+});
+
+test("whoever is slower all the time hears it after 15 seconds, and nothing is saved", async () => {
+  const { store, insert, readRows } = open();
+  const now = Date.now();
+  const clock = vi.spyOn(Date, "now");
+  let runs = 0;
+
+  await expect(
+    store.once({ key: "a", input: "1" }, async (tx) => {
+      runs += 1;
+
+      if (runs === 3) {
+        clock.mockReturnValue(now + 16_000);
+      }
+
+      tx.run(insert("row"));
+      tx.check("select 1 where false");
+
+      return createAnswer("mine");
+    }),
+  ).rejects.toThrow("somebody else was faster for 15 seconds");
+
+  expect(runs).toBe(3);
+  expect(readRows()).toEqual([]);
+});
+
+test("work that has missed an await is told so, and adds nothing more", async () => {
+  const { store, insert, readRows } = open();
+  const had: D1Tx[] = [];
+
+  await store.once({ key: "a", input: "1" }, async (tx) => {
+    had.push(tx);
+
+    return createAnswer("mine");
+  });
+
+  expect(had).toHaveLength(1);
+
+  for (const tx of had) {
+    expect(() => tx.run(insert("late"))).toThrow("this transaction is over");
+    expect(() => tx.check("select 1")).toThrow("this transaction is over");
+  }
+
+  expect(readRows()).toEqual([]);
+});
+
+test("a database that breaks without an error is no reason to begin again", async () => {
+  const { db, insert } = open();
+  let runs = 0;
+
+  const store = d1({ db: { ...db, batch: () => Promise.reject("gone") } });
+
+  await expect(
+    store.once({ key: "a", input: "1" }, async (tx) => {
+      runs += 1;
+      tx.run(insert("row"));
+
+      return createAnswer("mine");
+    }),
+  ).rejects.toBe("gone");
+
+  expect(runs).toBe(1);
 });
 
 test("limits whose time is over are forgotten, and the others go on", async () => {

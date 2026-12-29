@@ -1,6 +1,6 @@
 import { hono } from "@priemskiyyy/accord/hono";
-import type { D1 } from "@priemskiyyy/d1";
 import { createShelf } from "src/testing/createShelf.fixture";
+import type { D1 } from "src/types/D1";
 
 /** The app of the shelf, as it stands on Cloudflare. The test makes the tables. */
 export const worker = {

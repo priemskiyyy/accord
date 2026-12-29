@@ -51,10 +51,6 @@ export default defineConfig({
         find: /^@priemskiy{3}\/accord$/,
         replacement: readSource("./packages/core/src/index.ts"),
       },
-      {
-        find: /^@priemskiy{3}\/d1$/,
-        replacement: readSource("./tools/d1/src/index.ts"),
-      },
     ],
   },
   test: {

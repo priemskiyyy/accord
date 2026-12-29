@@ -1,10 +1,12 @@
 import { isDone, readKept } from "@priemskiyyy/accord/server";
 import type { Kept, Store } from "@priemskiyyy/accord/server";
-import { connect, transaction } from "@priemskiyyy/d1";
-import type { D1, D1Tx } from "@priemskiyyy/d1";
 import { CLOCK } from "src/store/CLOCK";
+import { connect } from "src/store/connect";
 import { createCounter } from "src/store/createCounter";
 import { TakenBack } from "src/store/TakenBack";
+import { transaction } from "src/store/transaction";
+import type { D1 } from "src/types/D1";
+import type { D1Tx } from "src/types/D1Tx";
 
 /**
  * Keeps the answers of `once` and the counts of `limit` in your D1.

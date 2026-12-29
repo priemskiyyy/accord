@@ -60,6 +60,30 @@
       "file": "packages/d1/src/store/CLOCK.ts",
       "before": "* 1000 as integer",
       "after": "as integer"
+    },
+    {
+      "name": "the writes of one work are saved one by one",
+      "file": "packages/d1/src/store/transaction.ts",
+      "before": "await db.batch([...checks, ...writes]);",
+      "after": "for (const one of [...checks, ...writes]) {\n        await db.batch([one]);\n      }"
+    },
+    {
+      "name": "a check asks for the opposite",
+      "file": "packages/d1/src/store/transaction.ts",
+      "before": "where not exists (${question})",
+      "after": "where exists (${question})"
+    },
+    {
+      "name": "whoever was slower gives up at once",
+      "file": "packages/d1/src/store/transaction.ts",
+      "before": "if (Date.now() > until) {",
+      "after": "if (Date.now() <= until) {"
+    },
+    {
+      "name": "a transaction that is over takes more",
+      "file": "packages/d1/src/store/transaction.ts",
+      "before": "state.isOver = true;",
+      "after": "state.isOver = false;"
     }
   ]
 }

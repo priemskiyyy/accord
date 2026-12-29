@@ -24,11 +24,6 @@ export const setup = async () => {
     platform: "browser",
     // The same sources as in the tests.
     plugins: [entry, ...config.plugins],
-    resolve: {
-      alias: {
-        "@priemskiyyy/d1": path.join(workspace, "tools/d1/src/index.ts"),
-      },
-    },
   });
 
   const folder = await mkdtemp(path.join(tmpdir(), "accord-worker-"));
