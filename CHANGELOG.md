@@ -15,7 +15,7 @@
 
 ## @priemskiyyy/accord-d1 0.1.0 - Unreleased
 
-- `once` and `limit` on Cloudflare D1. Its tests run in `workerd`, and it has not been deployed yet.
+- `once` and `limit` on Cloudflare D1, without a package beside Accord. The work writes with `tx.run` and `tx.check`, and `D1Tx` is their type. Its tests run in `workerd`, and it has not been deployed yet.
 
 ## @priemskiyyy/accord-cli 0.1.0 - 2026-12-28
 

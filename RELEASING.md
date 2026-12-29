@@ -19,7 +19,8 @@ A version is never used twice. A mistake gets a new patch version.
 
 ## Before the first one
 
-- **`@priemskiyyy/d1` has to be on npm**, or `@priemskiyyy/accord-d1` cannot be installed. Until then, leave that package out.
+**Only `accord-d1` is left.** The other three are on npm since 2026-12-28. So do the steps below for that one alone.
+
 - Deploy an app with the D1 store once. So far it has only run in `workerd` on one machine.
 - Make the repository public. Provenance needs that, and the packages link to it.
 - Turn on private vulnerability reporting in its settings, under Advanced Security. `SECURITY.md` sends people there.
@@ -30,7 +31,7 @@ A version is never used twice. A mistake gets a new patch version.
 
 ```sh
 npm login
-for package in accord accord-cli accord-postgres; do
+for package in accord accord-cli accord-postgres accord-d1; do
   (cd ".artifacts/release/@priemskiyyy/$package" \
     && shasum -a 256 -c SHA256SUMS \
     && npm publish ./*.tgz --access public --tag latest)
@@ -40,7 +41,7 @@ done
 Then let npm trust the workflow and nobody's token. This needs npm 11.15 or newer:
 
 ```sh
-for package in accord accord-cli accord-postgres; do
+for package in accord accord-cli accord-postgres accord-d1; do
   npm trust github "@priemskiyyy/$package" --file publish.yml --repository priemskiyyy/accord --environment npm --allow-publish
   npm access set mfa=publish "@priemskiyyy/$package"
 done

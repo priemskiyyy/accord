@@ -54,6 +54,10 @@ PostgreSQL 14 to 19 work. So does PgBouncer between your server and the database
 
 ## D1
 
+```sh
+npm install @priemskiyyy/accord-d1
+```
+
 ```ts only-types
 import { d1, schema } from "@priemskiyyy/accord-d1";
 
@@ -64,7 +68,45 @@ export const createStore = (db: Parameters<typeof d1>[0]["db"]) => d1({ db });
 console.log(schema);
 ```
 
-D1 has no transaction that stays open. So `tx` collects what you write with `tx.run`, and it is sent as one batch when the work is done. What you read in between comes from the database as it was. `tx.check` lets the batch fail when something is no longer as you have read it.
+Say the type of `tx` in `interface Gives`: `once: { tx: D1Tx }`. It has two functions, and neither of them asks the database at once:
+
+```ts only-types
+import { d1 } from "@priemskiyyy/accord-d1";
+import type { D1Tx } from "@priemskiyyy/accord-d1";
+
+type Db = Parameters<typeof d1>[0]["db"];
+
+/** One row while there is room, and none when the five are full. */
+const ROOM =
+  "select count(*) as used from folders where owner = ?1 having used < 5";
+
+export const addFolder = async (db: Db, tx: D1Tx, owner: string) => {
+  const { results } = await db.prepare(ROOM).bind(owner).all();
+
+  if (results.length === 0) {
+    return { status: "full" };
+  }
+
+  // Somebody may add one before this is saved. Then the work begins again.
+  tx.check(ROOM, [owner]);
+  tx.run(db.prepare("insert into folders (owner) values (?1)").bind(owner));
+
+  return { status: "ok" };
+};
+```
+
+D1 has no transaction that stays open, only a batch. So `tx` collects, and everything is sent when the work is done. This is what that promises:
+
+- What you gave to `tx.run` and the answer of `once` are saved together, or not at all.
+- Every `tx.check` is asked again in the same batch, before the first write. If one finds no row, nothing is saved, and the work begins again. After 15 seconds of that it is an error.
+- The same key is saved once, also when two requests come at the same moment, or when the answer of D1 is lost on its way.
+
+And this is what it does not promise, though a transaction in PostgreSQL does:
+
+- **It locks nothing.** The work may run twice and be saved once. So do nothing in it that must not happen twice, such as a call to another company.
+- **It does not see its own writes.** What you read comes from the database as it is at that moment, without what `tx` has collected, and two questions may see two states.
+- **It does not notice what you have read.** Whatever you decide by needs a `tx.check`.
+- **It holds only what goes through `tx`.** What you write with `env.DB` itself is there at once, and stays when the request is refused.
 
 ## Forgetting
 
