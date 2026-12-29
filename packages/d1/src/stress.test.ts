@@ -39,19 +39,20 @@ const run = ({ isChecked }: { isChecked: boolean }) => {
   });
 };
 
+// Hundreds of requests take as long as the machine lets them. After 30 seconds `stress` itself names a request that nobody answers, so the test waits for longer than that.
 test("an app on D1 holds, whatever comes at the same moment", async () => {
   const { found, asked, operations } = await run({ isChecked: true });
 
   expect(found).toEqual([]);
   expect(asked).toBeGreaterThan(900);
   expect(operations["books.add"]?.said["full"]).toBeGreaterThan(0);
-});
+}, 60_000);
 
 test("a rule that nobody looks at again when the batch is saved is found", async () => {
   const { found } = await run({ isChecked: false });
 
   expect(found).toContain("ada has more than five books");
-});
+}, 60_000);
 
 test("nobody gets what is not theirs", async () => {
   const { create } = open({ isChecked: true });

@@ -81,6 +81,7 @@ describe("an app that runs in workerd", () => {
     };
   };
 
+  // Hundreds of requests take as long as the machine lets them. After 30 seconds `stress` itself names a request that nobody answers, so the test waits for longer than that.
   test("holds, whatever comes at the same moment", async () => {
     const { found, asked, operations } = await stress(shelf, {
       samples,
@@ -93,7 +94,7 @@ describe("an app that runs in workerd", () => {
     expect(found).toEqual([]);
     expect(asked).toBeGreaterThan(400);
     expect(operations["books.add"]?.said["full"]).toBeGreaterThan(0);
-  });
+  }, 60_000);
 
   test("gives nobody what is not theirs", async () => {
     expect((await attack(shelf, { samples, create })).found).toEqual([]);
