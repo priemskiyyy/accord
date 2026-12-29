@@ -102,7 +102,9 @@ export const client = createClient<Api>({
 });
 ```
 
-One try may take 30 seconds. `patience: "10s"` says something else, and it holds for `headers` and `send` as well.
+One try may take 30 seconds. So when a server takes a request and never answers, four tries are two minutes, and the person has heard nothing until then. Show that it is on its way: `isSending` of a write says so.
+
+`patience: "10s"` says something else, and it holds for `headers` and `send` as well.
 
 An answer like `tookTooLong` with 500 or more leaves it open whether a write was done, so the cache asks again what is there now.
 
