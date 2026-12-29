@@ -35,8 +35,8 @@
   },
   "devDependencies": {
     "@priemskiyyy/accord-cli": "workspace:*",
-    "@priemskiyyy/faux": "file:../../vendor/priemskiyyy-faux.tgz",
-    "@priemskiyyy/faux-zod": "file:../../vendor/priemskiyyy-faux-zod.tgz",
+    "@priemskiyyy/faux": "0.1.0",
+    "@priemskiyyy/faux-zod": "0.1.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "vite": "8.4.6",
