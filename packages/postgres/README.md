@@ -20,6 +20,8 @@ export const halves = keep({
 
 It speaks through the client that you have: postgres.js or Bun as above, `pg` with `/pg`, Drizzle with `/drizzle`, Kysely with `/kysely`, and anything else with a `driver`. The work gets the transaction of that client as `tx`.
 
+**The client of Bun needs Bun 1.5.0 or newer**, because a query that the work builds inside of the transaction and sends after its end is still saved on Bun 1.4.2.
+
 [Storing](https://github.com/priemskiyyy/accord/blob/main/docs/storing.md) says how long a second request waits, how many may work at once, and when to forget.
 
 MIT

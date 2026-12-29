@@ -7,6 +7,7 @@
 - `once` takes any text of up to 255 letters as its key, and not only a UUID. The key still belongs to one person and one operation. **A half of `once` that you wrote yourself** may get such a text in `sent.key` now.
 - `createClient` takes `createKey`, for keys of your own. Release the server first: one with 0.1.0 answers `invalid` to a key that is no UUID.
 - `accord check` says `look` once for each request with `once`, because it cannot compare the new key with the old one. Every key of an old app still fits. `accord release` ends that.
+- `accord-postgres` with the client of Bun needs Bun 1.5.0 or newer: a query that the work builds inside of the transaction and sends after its end is still saved on Bun 1.4.2.
 
 ## @priemskiyyy/accord 0.1.0 - 2026-12-28
 

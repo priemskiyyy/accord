@@ -48,7 +48,7 @@ The same `tx` works for a job of [Relay](https://github.com/priemskiyyy/relay). 
 
 A `statement_timeout` of yours that ends the waiting counts as `patience` that is over. When the work itself ends the transaction, with a `commit` or a `rollback` of its own, that is an error: the answer could not be saved with it any more.
 
-`tx` ends with the work. Whoever keeps it and asks later gets an error, and never writes into the transaction of somebody else.
+`tx` ends with the work. Whoever keeps it and asks later gets an error, and never writes into the transaction of somebody else. **With the client of Bun that needs Bun 1.5.0 or newer**, because a query that the work builds inside of the transaction and sends after its end is still saved on Bun 1.4.2.
 
 PostgreSQL 14 to 19 work. So does PgBouncer between your server and the database, also with `pool_mode = transaction`. Three things are different then. It refuses what a client sets when it connects, so set a `statement_timeout` for the role or the database. An older PgBouncer needs a client that prepares nothing, which is `prepare: false` in postgres.js. And its pool has to be larger than the `atOnce` of all your servers together, because each `once` holds a connection there as well.
 
