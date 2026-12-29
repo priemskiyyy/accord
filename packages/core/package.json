@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/accord",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "One contract for server and client: typed operations, guards, a client that never throws, and what each write does to the cache.",
   "type": "module",
   "license": "MIT",

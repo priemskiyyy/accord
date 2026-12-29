@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/accord-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accord's command: writes the tree, the hooks, OpenAPI and a page for agents, and says what would break an app that is out there.",
   "type": "module",
   "license": "MIT",
@@ -43,7 +43,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/accord": ">=0.1.0 <0.2",
+    "@priemskiyyy/accord": ">=0.2.0 <0.3",
     "zod": "^4.6.6"
   },
   "devDependencies": {

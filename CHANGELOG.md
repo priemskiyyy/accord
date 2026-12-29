@@ -2,12 +2,28 @@
 
 [RELEASING.md](RELEASING.md) has the steps.
 
-## Unreleased
+## @priemskiyyy/accord 0.2.0 - 2026-12-30
 
-- `once` takes any text of up to 255 letters as its key, and not only a UUID. The key still belongs to one person and one operation. **A half of `once` that you wrote yourself** may get such a text in `sent.key` now.
-- `createClient` takes `createKey`, for keys of your own. Release the server first: one with 0.1.0 answers `invalid` to a key that is no UUID.
+**Release your server before any app that uses `createKey`.** A server with 0.1.0 answers `invalid` to a key that is no UUID. An app without `createKey` sends a UUID as before, so it fits both, and so does every app with 0.1.0.
+
+- `once` takes any text of up to 255 letters as its key, and not only a UUID. The key still belongs to one person and one operation. **Breaking for a half of `once` that you wrote yourself:** it may get such a text in `sent.key` now, so a column of the type `uuid` has to become `text`.
+- `createClient` takes `createKey`, for keys of your own.
+
+## @priemskiyyy/accord-d1 0.2.0 - 2026-12-30
+
+The first version on npm.
+
+- `once` and `limit` on Cloudflare D1, without a package beside Accord. The work writes with `tx.run` and `tx.check`, and `D1Tx` is their type. Its tests run in `workerd`, and it has not been deployed yet.
+
+## @priemskiyyy/accord-cli 0.2.0 - 2026-12-30
+
 - `accord check` says `look` once for each request with `once`, because it cannot compare the new key with the old one. Every key of an old app still fits. `accord release` ends that.
-- `accord-postgres` with the client of Bun needs Bun 1.5.0 or newer: a query that the work builds inside of the transaction and sends after its end is still saved on Bun 1.4.2.
+
+## @priemskiyyy/accord-postgres 0.2.0 - 2026-12-30
+
+No code changed. It asks for Accord 0.2.
+
+- The docs say that the client of Bun needs Bun 1.5.0 or newer: a query that the work builds inside of the transaction and sends after its end is still saved on Bun 1.4.2.
 
 ## @priemskiyyy/accord 0.1.0 - 2026-12-28
 
@@ -19,10 +35,6 @@
 ## @priemskiyyy/accord-postgres 0.1.0 - 2026-12-28
 
 - `once` and `limit` on PostgreSQL, with postgres.js, Bun, `pg`, Drizzle, Kysely, or a driver of your own.
-
-## @priemskiyyy/accord-d1 0.1.0 - Unreleased
-
-- `once` and `limit` on Cloudflare D1, without a package beside Accord. The work writes with `tx.run` and `tx.check`, and `D1Tx` is their type. Its tests run in `workerd`, and it has not been deployed yet.
 
 ## @priemskiyyy/accord-cli 0.1.0 - 2026-12-28
 
