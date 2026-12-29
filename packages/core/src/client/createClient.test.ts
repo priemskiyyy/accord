@@ -133,6 +133,60 @@ describe("what is sent", () => {
     expect(keys[3]).not.toBe(keys[0]);
   });
 
+  test("has the key that the app makes, and the same one each time it is sent", async () => {
+    const made = say({
+      status: "ok",
+      value: { id: "folder_1", name: "New", revision: 1 },
+    });
+
+    const { asked, fetch } = answerWith(refuseToAnswer, made);
+    let count = 0;
+
+    const client = createPlain({
+      fetch,
+      createKey: () => {
+        count += 1;
+
+        return `write_${count}`;
+      },
+    });
+
+    await client.ask(folders.create, { name: "New" });
+    await client.ask(folders.create, { name: "New" });
+
+    const keys = asked.map(({ init }) =>
+      new Headers(init.headers).get("accord"),
+    );
+
+    expect(keys).toEqual(
+      ["write_1", "write_1", "write_2"].map((key) =>
+        JSON.stringify({ once: { key } }),
+      ),
+    );
+  });
+
+  test("goes nowhere when the app has no key", async () => {
+    const { asked, fetch } = answerWith(list);
+    const report = vi.fn();
+    const error = new Error("No ids today.");
+
+    const client = createPlain({
+      fetch,
+      report,
+      createKey: () => {
+        throw error;
+      },
+    });
+
+    expect(await client.ask(folders.create, { name: "New" })).toEqual({
+      status: "stopped",
+      why: "broken",
+      code: null,
+    });
+    expect(report).toHaveBeenCalledWith(error, { operation: "folders.create" });
+    expect(asked).toEqual([]);
+  });
+
   test("carries what the guards want to hear", async () => {
     const door = guard("door", {
       isDoor: true,

@@ -82,6 +82,26 @@ And `why` is one of these:
 
 No answer, 408, 429 or 5xx without an answer of Accord, and `underWay` are tried up to four times, with longer and longer waits. That is only for a query, for `twice: "harmless"`, and for a request with `once`, which sends the same key each time. Everything else goes out once.
 
+That key is a UUID. `createKey` makes another one, such as an id of [Mint](https://github.com/priemskiyyy/mint): any text of up to 255 letters, and a new one each time it is called.
+
+```ts
+import { createClient } from "@priemskiyyy/accord/client";
+import type { Api } from "@/api/api";
+
+let writes = 0;
+
+export const client = createClient<Api>({
+  url: "https://api.example.com/api",
+  createKey: () => {
+    writes += 1;
+
+    return `tablet_7:${Date.now()}:${writes}`;
+  },
+  guards: { version: { send: () => ({ app: "1.4.0" }) } },
+  refused: { signedOut: () => {}, outdated: () => {} },
+});
+```
+
 One try may take 30 seconds. `patience: "10s"` says something else, and it holds for `headers` and `send` as well.
 
 An answer like `tookTooLong` with 500 or more leaves it open whether a write was done, so the cache asks again what is there now.
