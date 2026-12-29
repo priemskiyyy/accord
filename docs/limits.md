@@ -16,7 +16,7 @@ Read this before you decide.
 
 ## What is not promised
 
-- **`once` begins with the request.** When the app is closed in the middle, and opened again, it makes a new key. A key of your own that survives this is not there yet.
+- **`once` begins with the request.** When the app is closed in the middle, and opened again, it makes a new key. `createKey` changes nothing about that, because it does not hear which write it is for.
 - **`once` holds a transaction** while the work runs. For slow work, [write a job](./storing.md#for-slow-work).
 - **On D1, `limit` may count a request twice**, when it has to begin again because somebody else was faster. Nobody gets in more often than allowed, but somebody may be sent away one too early.
 - **`limit` counts in fixed windows.** With `60 per minute`, 60 may come at the end of one minute and 60 at the start of the next.

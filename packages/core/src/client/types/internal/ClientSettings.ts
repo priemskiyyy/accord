@@ -11,6 +11,8 @@ export type ClientSettings = {
     { [name: string]: string } | Promise<{ [name: string]: string }>;
   /** How long one try may take. After that it counts as lost, and is sent again if that is safe. Without it, 30 seconds. */
   patience?: Seconds;
+  /** Makes the key for one write that has `once`: any text of up to 255 letters, and a new one each time. Without it, a UUID. */
+  createKey?: () => string;
   /** Gets what went wrong in the app's own part of the client: in `headers`, `send` or `refused`. Without it, it goes to the console. */
   report?: (error: unknown, place: { operation: string }) => void;
   /** Stands for the network, in tests or where `fetch` is another one. */

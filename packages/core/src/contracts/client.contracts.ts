@@ -153,6 +153,24 @@ createClient<Api>({
   guards: { plan: { ask: () => ({ status: "limited" }) } },
 });
 
+createClient<Api>({
+  ...minimum,
+  refused: { signedOut },
+  createKey: () => "write_01h455vb4pex5vsknk084sn02q",
+});
+createClient<Api>({
+  ...minimum,
+  refused: { signedOut },
+  // @ts-expect-error a key is text
+  createKey: () => 1,
+});
+createClient<Api>({
+  ...minimum,
+  refused: { signedOut },
+  // @ts-expect-error nobody waits for a key
+  createKey: async () => "write_1",
+});
+
 const none = z.object({});
 
 const door = guard("door", {

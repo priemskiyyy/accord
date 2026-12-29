@@ -43,6 +43,7 @@ export const buildClient = ({
   refused = {},
   cache = null,
   patience = "30s",
+  createKey: nameWrite = createKey,
   report: tellApp = reportToConsole,
   fetch: send = (to, init) => fetch(to, init),
   wait = waitLonger,
@@ -98,7 +99,7 @@ export const buildClient = ({
 
     for (const { name, sends } of needs) {
       if (name === "once") {
-        sent[name] = { key: createKey() };
+        sent[name] = { key: nameWrite() };
       } else if (sends !== null) {
         sent[name] = await guards[name]?.send?.();
       }

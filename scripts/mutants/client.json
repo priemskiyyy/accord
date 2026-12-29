@@ -8,6 +8,12 @@
       "after": "            ...init, headers: { ...init.headers, accord: toHeader({ once: { key: createKey() } }) },\n"
     },
     {
+      "name": "the key of the app is forgotten",
+      "file": "packages/core/src/client/buildClient.ts",
+      "before": "{ key: nameWrite() }",
+      "after": "{ key: createKey() }"
+    },
+    {
       "name": "everything is sent again",
       "file": "packages/core/src/client/buildClient.ts",
       "before": "isSafeTwice(operation) ? TRIES : 1",

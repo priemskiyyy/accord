@@ -584,6 +584,38 @@ describe("once and limit", () => {
     expect((await ask("folders.quotes.add", quote, "ada", key)).http).toBe(200);
   });
 
+  test("a key may be an id of the app, and is still done once", async () => {
+    const { ask } = createShop();
+    const key = "order_01h455vb4pex5vsknk084sn02q";
+
+    const first = await ask("folders.create", { name: "x" }, "ada", key);
+    const second = await ask("folders.create", { name: "x" }, "ada", key);
+
+    expect(first.http).toBe(200);
+    expect(second).toEqual(first);
+  });
+
+  test.each([
+    { key: "", says: "too_small" },
+    { key: "x".repeat(256), says: "too_big" },
+  ])("a key that is $says never reaches the store", async ({ key, says }) => {
+    const { ask } = createShop();
+
+    expect(await ask("folders.create", { name: "x" }, "ada", key)).toEqual({
+      http: 422,
+      body: { status: "invalid", fields: { "once.key": says } },
+    });
+  });
+
+  test("the longest key is a key", async () => {
+    const { ask } = createShop();
+    const longest = "x".repeat(255);
+
+    expect(
+      (await ask("folders.create", { name: "x" }, "ada", longest)).http,
+    ).toBe(200);
+  });
+
   test("the order of the fields makes no other input", async () => {
     const { ask } = createShop();
     const key = crypto.randomUUID();

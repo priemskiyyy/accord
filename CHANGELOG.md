@@ -2,6 +2,12 @@
 
 [RELEASING.md](RELEASING.md) has the steps.
 
+## Unreleased
+
+- `once` takes any text of up to 255 letters as its key, and not only a UUID. The key still belongs to one person and one operation. **A half of `once` that you wrote yourself** may get such a text in `sent.key` now.
+- `createClient` takes `createKey`, for keys of your own. Release the server first: one with 0.1.0 answers `invalid` to a key that is no UUID.
+- `accord check` says `look` once for each request with `once`, because it cannot compare the new key with the old one. Every key of an old app still fits. `accord release` ends that.
+
 ## @priemskiyyy/accord 0.1.0 - 2026-12-28
 
 - The contract: `query`, `request`, `pages`, `guard`, `failure`, `open`, and the guards `once`, `limit`, `version` and `within`.

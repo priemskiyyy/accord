@@ -202,5 +202,9 @@
   "testing: the mock decides before it is let go": "packages/core/src/testing/createMockClient.test.ts > what a test says > what a screen waits for may be said while it waits",
   "testing: seeds beside each other begin alike": "packages/core/src/testing/stress.test.ts > each device does something else",
   "postgres: work that has saved by itself is saved as ours": "packages/postgres/src/postgres.test.ts > postgres.js > work that writes `commit` itself is told, whatever it answers",
-  "postgres: a refusal after a commit of the work is fine": "packages/postgres/src/postgres.test.ts > postgres.js > work that writes `commit` itself is told, whatever it answers"
+  "postgres: a refusal after a commit of the work is fine": "packages/postgres/src/postgres.test.ts > postgres.js > work that writes `commit` itself is told, whatever it answers",
+  "client: the key of the app is forgotten": "packages/core/src/client/createClient.test.ts > what is sent > has the key that the app makes, and the same one each time it is sent",
+  "server: a key is only a UUID": "packages/core/src/server/serve.test.ts > once and limit > a key may be an id of the app, and is still done once",
+  "server: a key may be empty": "packages/core/src/server/serve.test.ts > once and limit > a key that is too_small never reaches the store",
+  "server: a key may be as long as a book": "packages/core/src/server/serve.test.ts > once and limit > a key that is too_big never reaches the store"
 }

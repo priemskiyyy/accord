@@ -26,6 +26,12 @@ src/contracts/client.contracts.ts
   this guard never says that
     TS2322 Type '() => { status: "limited"; }' is not assignable to type 'Ask<Guard<"plan", "pro", [Failure<"planNeeded", ZodObject<{ plan: ZodString; }, $strip>>], null, null, "signedIn", never, Kind, false>>'.
       Type '"limited"' is not assignable to type '"planNeeded"'.
+  a key is text
+    TS2322 Type '() => number' is not assignable to type '() => string'.
+      Type 'number' is not assignable to type 'string'.
+  nobody waits for a key
+    TS2322 Type '() => Promise<string>' is not assignable to type '() => string'.
+      Type 'Promise<string>' is not assignable to type 'string'.
   nothing in this contract says it
     TS2322 Type '() => void' is not assignable to type 'Hint<"Nothing in this contract says \"signedOut\". Take it out of `interface Register`">'.
   the server reads what `version` hears, and the app does not say it
@@ -87,10 +93,10 @@ src/contracts/definition.contracts.ts
     TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"wit ... , [Failure<"tookTooLong", null>], null, null, never, never, "query", false>] & Hint<"\"within\" is not for a request">'.
       Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... ng", null>], null, null, never, never, "query", false>]' but required in type 'Hint<"\"within\" is not for a request">'.
   a read needs no `once`
-    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"onc ... odObject<{ key: ZodUUID; }, $strip>, null, "signedIn", never, "request", false>] & Hint<"\"once\" is not for a query">'.
-      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... ID; }, $strip>, null, "signedIn", never, "request", false>]' but required in type 'Hint<"\"once\" is not for a query">'.
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"onc ... Object<{ key: ZodString; }, $strip>, null, "signedIn", never, "request", false>] & Hint<"\"once\" is not for a query">'.
+      Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... ng; }, $strip>, null, "signedIn", never, "request", false>]' but required in type 'Hint<"\"once\" is not for a query">'.
   a request that is sent again would be counted again
-    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"lim ... UUID; }, $strip>, null, "signedIn", never, "request", false>] & Hint<"\"limit\" comes too early. It follows \"once\"">'.
+    TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"lim ... ring; }, $strip>, null, "signedIn", never, "request", false>] & Hint<"\"limit\" comes too early. It follows \"once\"">'.
       Property '[hint]' is missing in type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never ... l, "signedIn", never, "request", false>]' but required in type 'Hint<"\"limit\" comes too early. It follows \"once\"">'.
   the same guard stands there two times
     TS2322 Type '[Guard<"signedIn", null, [Failure<"signedOut", null>], null, null, never, never, Kind, true>, Guard<"pla ... ect<{ plan: ZodString; }, $strip>>], null, null, "signedIn", never, Kind, false>] & Hint<"\"plan\" stands here twice">'.

@@ -78,7 +78,7 @@ Say `folderNotFound` for a folder of somebody else as well, and not that it is f
 
 ## `once`
 
-The app makes a key for each request, and sends the same one when it asks again. The server keeps the answer under it, and gives it again. The client does all of this by itself.
+The app makes a key for each request, and sends the same one when it asks again. The server keeps the answer under it, and gives it again. The client does all of this by itself. A key is any text of up to 255 letters. The client makes a UUID, unless [`createKey`](./client.md#when-it-asks-again) makes another one.
 
 ```ts only-types
 import * as guards from "@priemskiyyy/accord/guards";

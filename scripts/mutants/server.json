@@ -133,6 +133,24 @@
       "file": "packages/core/src/server/createServer.ts",
       "before": "if (problem !== null) {",
       "after": "if (problem?.message === \"\") {"
+    },
+    {
+      "name": "a key is only a UUID",
+      "file": "packages/core/src/guards/once.ts",
+      "before": "z.string().min(1).max(255)",
+      "after": "z.uuid()"
+    },
+    {
+      "name": "a key may be empty",
+      "file": "packages/core/src/guards/once.ts",
+      "before": ".min(1)",
+      "after": ""
+    },
+    {
+      "name": "a key may be as long as a book",
+      "file": "packages/core/src/guards/once.ts",
+      "before": ".max(255)",
+      "after": ""
     }
   ]
 }
