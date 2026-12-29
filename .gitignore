@@ -7,7 +7,6 @@ node_modules/
 dist/
 coverage/
 *.tgz
-!vendor/*.tgz
 .artifacts/
 docs/.vitepress/cache/
 docs/.vitepress/dist/

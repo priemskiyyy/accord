@@ -16,11 +16,11 @@ importers:
         specifier: 10.0.1
         version: 10.0.1(eslint@10.17.0)
       '@priemskiyyy/faux':
-        specifier: file:vendor/priemskiyyy-faux.tgz
-        version: file:vendor/priemskiyyy-faux.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@priemskiyyy/faux-zod':
-        specifier: file:vendor/priemskiyyy-faux-zod.tgz
-        version: file:vendor/priemskiyyy-faux-zod.tgz(@priemskiyyy/faux@file:vendor/priemskiyyy-faux.tgz)(zod@4.6.7)
+        specifier: 0.1.0
+        version: 0.1.0(@priemskiyyy/faux@0.1.0)(zod@4.6.7)
       '@seriousme/openapi-schema-validator':
         specifier: ^2.12.0
         version: 2.12.0
@@ -192,11 +192,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/cli
       '@priemskiyyy/faux':
-        specifier: file:../../vendor/priemskiyyy-faux.tgz
-        version: file:vendor/priemskiyyy-faux.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@priemskiyyy/faux-zod':
-        specifier: file:../../vendor/priemskiyyy-faux-zod.tgz
-        version: file:vendor/priemskiyyy-faux-zod.tgz(@priemskiyyy/faux@file:vendor/priemskiyyy-faux.tgz)(zod@4.6.7)
+        specifier: 0.1.0
+        version: 0.1.0(@priemskiyyy/faux@0.1.0)(zod@4.6.7)
       '@types/react':
         specifier: 19.3.4
         version: 19.3.4
@@ -1721,16 +1721,14 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@priemskiyyy/faux-zod@file:vendor/priemskiyyy-faux-zod.tgz':
-    resolution: {integrity: sha512-HSfGThrGdg3grlKzn2E/H+Fum9ioj3If4Dfm5mNIabeXEkJ1QQ7CY0IKG2E/L68QABxTSM9C5kKG6HkLR1XNgA==, tarball: file:vendor/priemskiyyy-faux-zod.tgz}
-    version: 0.1.0
+  '@priemskiyyy/faux-zod@0.1.0':
+    resolution: {integrity: sha512-ovbHToY427LXWRUxyo69sXTo//+EmPwq6uTABeHW7CbivMQIVOth9o9J/H6vI4UPeqJlKs8ajIMrd1/P9CgFlw==}
     peerDependencies:
       '@priemskiyyy/faux': '>=0.1.0-0 <0.2.0-0'
       zod: '>=3.25.76 <5'
 
-  '@priemskiyyy/faux@file:vendor/priemskiyyy-faux.tgz':
-    resolution: {integrity: sha512-pHXXhUFluncGSTwZ4bpHL6cq+VbdIhPfJtNaTRzd/9jr8NV+kJN7eq3ez+En9pVoTyZMI0uK6jt7bGF1GBvDyQ==, tarball: file:vendor/priemskiyyy-faux.tgz}
-    version: 0.1.0
+  '@priemskiyyy/faux@0.1.0':
+    resolution: {integrity: sha512-wPbYjtWaZlzCf2R6GYEqbwSt3bPOsZCMNx1pVpfPwwsaCsG0zxR34wRtEPdCsDL0Yw35gyp+zcALYUvSR0BMrA==}
 
   '@publint/pack@0.1.7':
     resolution: {integrity: sha512-4EDEmvxWtgsCnnVeBvtFIFZtUhPPt1+bA9JrSwU4Sa//6oKtzCSlGGXYJr44OD9aGISymbieJ4mCKHUygUDU+g==}
@@ -7356,12 +7354,12 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@priemskiyyy/faux-zod@file:vendor/priemskiyyy-faux-zod.tgz(@priemskiyyy/faux@file:vendor/priemskiyyy-faux.tgz)(zod@4.6.7)':
+  '@priemskiyyy/faux-zod@0.1.0(@priemskiyyy/faux@0.1.0)(zod@4.6.7)':
     dependencies:
-      '@priemskiyyy/faux': file:vendor/priemskiyyy-faux.tgz
+      '@priemskiyyy/faux': 0.1.0
       zod: 4.6.7
 
-  '@priemskiyyy/faux@file:vendor/priemskiyyy-faux.tgz': {}
+  '@priemskiyyy/faux@0.1.0': {}
 
   '@publint/pack@0.1.7':
     dependencies:
