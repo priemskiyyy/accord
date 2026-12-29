@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/accord-postgres",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accord's `once` and `limit` on PostgreSQL, in the transaction of your work. For postgres.js, Bun, pg, Drizzle and Kysely.",
   "type": "module",
   "license": "MIT",
@@ -55,7 +55,7 @@
     "test:bun": "bun test bun/"
   },
   "peerDependencies": {
-    "@priemskiyyy/accord": ">=0.1.0 <0.2",
+    "@priemskiyyy/accord": ">=0.2.0 <0.3",
     "drizzle-orm": ">=0.44.0 <1",
     "kysely": ">=0.28.11 <1"
   },
