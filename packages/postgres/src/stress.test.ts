@@ -32,13 +32,14 @@ const run = (mistakes: Mistakes) =>
     check: () => checkBoard(sql),
   });
 
+// Hundreds of requests take as long as the machine lets them. After 30 seconds `stress` itself names a request that nobody answers, so the test waits for longer than that.
 test("an app on a real database holds, whatever comes at the same moment", async () => {
   const { found, asked, operations } = await run({});
 
   expect(found).toEqual([]);
   expect(asked).toBeGreaterThan(900);
   expect(operations["folders.add"]?.said["folderLimit"]).toBeGreaterThan(0);
-});
+}, 60_000);
 
 const both: Mistakes = { isLastOneKept: true, isRuleAskedFirst: true };
 
@@ -54,4 +55,4 @@ test("what two requests do to each other is found here, and not by the attack", 
   });
 
   expect(attacked.found).toEqual([]);
-});
+}, 60_000);
