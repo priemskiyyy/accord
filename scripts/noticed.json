@@ -206,5 +206,9 @@
   "client: the key of the app is forgotten": "packages/core/src/client/createClient.test.ts > what is sent > has the key that the app makes, and the same one each time it is sent",
   "server: a key is only a UUID": "packages/core/src/server/serve.test.ts > once and limit > a key may be an id of the app, and is still done once",
   "server: a key may be empty": "packages/core/src/server/serve.test.ts > once and limit > a key that is too_small never reaches the store",
-  "server: a key may be as long as a book": "packages/core/src/server/serve.test.ts > once and limit > a key that is too_big never reaches the store"
+  "server: a key may be as long as a book": "packages/core/src/server/serve.test.ts > once and limit > a key that is too_big never reaches the store",
+  "d1: the writes of one work are saved one by one": "packages/d1/src/d1.test.ts > twelve at the same moment are one, also when they reach two servers",
+  "d1: a transaction that is over takes more": "packages/d1/src/d1.test.ts > work that goes on after its answer writes nothing any more, and hears so",
+  "d1: whoever was slower gives up at once": "packages/d1/src/stress.test.ts > an app on D1 holds, whatever comes at the same moment",
+  "d1: a check asks for the opposite": "packages/d1/src/d1.test.ts > the first is done, and the second hears the same"
 }
