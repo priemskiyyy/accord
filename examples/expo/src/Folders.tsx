@@ -45,6 +45,7 @@ export const Folders = () => {
         onChangeText={setName}
         onSubmitEditing={add}
       />
+      {create.isSending ? <Text>Sending.</Text> : null}
       {problem === "" ? null : <Text accessibilityRole="alert">{problem}</Text>}
       {match(folders)
         .with({ status: "pending" }, () => <Text>Loading.</Text>)

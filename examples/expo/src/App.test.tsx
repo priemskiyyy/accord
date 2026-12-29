@@ -74,10 +74,12 @@ test("the shop on a phone: add, rename, delete, and a network that is gone", asy
   fireEvent(field, "submitEditing");
   fireEvent(field, "submitEditing");
 
+  expect(screen.getByText("Sending.")).toBeOnTheScreen();
   expect(await screen.findByLabelText("Name of Second")).toBeOnTheScreen();
   expect(opened.asked.filter((path) => path !== "/folders/list")).toEqual([
     "/folders/create",
   ]);
+  expect(screen.queryAllByText("Sending.").length).toBe(0);
 
   fireEvent.changeText(field, " ");
   fireEvent(field, "submitEditing");
