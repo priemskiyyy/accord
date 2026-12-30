@@ -1,5 +1,5 @@
-import { demandSeconds } from "src/guards/demandSeconds";
-import type { Seconds } from "src/guards/types/Seconds";
+import type { Duration } from "@priemskiyyy/noon";
+import { demandDuration } from "src/guards/demandDuration";
 import type { Answered } from "src/server/types/Answered";
 import type { Nothing } from "src/server/types/internal/Nothing";
 import type { Next } from "src/server/types/Next";
@@ -14,10 +14,10 @@ import { withPatience } from "src/server/withPatience";
  * ```
  */
 export const inTime = async (
-  { options }: { options: Seconds },
+  { options }: { options: Duration },
   next: Next<Nothing>,
 ): Promise<Answered | { status: "tookTooLong" }> => {
-  const long = demandSeconds(options, "time");
+  const long = demandDuration(options, "time");
   const answer = await withPatience(next({}), long);
 
   return answer ?? { status: "tookTooLong" };

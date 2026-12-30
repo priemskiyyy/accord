@@ -1,4 +1,4 @@
-import type { Seconds } from "src/guards/types/Seconds";
+import type { Duration } from "@priemskiyyy/noon";
 
 /** What every client may be told, whatever its contract is. */
 export type ClientSettings = {
@@ -10,7 +10,7 @@ export type ClientSettings = {
   headers?: () =>
     { [name: string]: string } | Promise<{ [name: string]: string }>;
   /** How long one try may take. After that it counts as lost, and is sent again if that is safe. Without it, 30 seconds. */
-  patience?: Seconds;
+  patience?: Duration;
   /** Makes the key for one write that has `once`: any text of up to 255 letters, and a new one each time. Without it, a UUID. */
   createKey?: () => string;
   /** Gets what went wrong in the app's own part of the client: in `headers`, `send` or `refused`. Without it, it goes to the console. */

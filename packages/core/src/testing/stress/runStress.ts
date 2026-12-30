@@ -1,5 +1,5 @@
 import type { Tree } from "src/contract/types/Tree";
-import { demandSeconds } from "src/guards/demandSeconds";
+import { demandDuration } from "src/guards/demandDuration";
 import { findSample } from "src/testing/attack/findSample";
 import { choose } from "src/testing/choose";
 import { createChance } from "src/testing/createChance";
@@ -33,8 +33,8 @@ export const runStress = async (
     lasts,
   }: RuntimeTrialOptions,
 ): Promise<Stressed> => {
-  const longest = demandSeconds(patience, "patience");
-  const time = lasts === undefined ? null : demandSeconds(lasts, "time");
+  const longest = demandDuration(patience, "patience");
+  const time = lasts === undefined ? null : demandDuration(lasts, "time");
   const askings = choose(learn(api), only);
 
   for (const { path } of askings) {

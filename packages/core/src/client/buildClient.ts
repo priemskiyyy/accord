@@ -16,7 +16,7 @@ import { waitLonger } from "src/client/waitLonger";
 import type { Operation } from "src/contract/types/Operation";
 import { isSafeTwice } from "src/contract/utils/isSafeTwice";
 import { readWith } from "src/contract/zod/readWith";
-import { demandSeconds } from "src/guards/demandSeconds";
+import { demandDuration } from "src/guards/demandDuration";
 
 /** One, and three more. */
 const TRIES = 4;
@@ -49,7 +49,7 @@ export const buildClient = ({
   wait = waitLonger,
 }: RuntimeClientOptions) => {
   const root = url.replace(/\/+$/, "");
-  const longest = demandSeconds(patience, "patience");
+  const longest = demandDuration(patience, "patience");
   const report = createReporter(tellApp);
   const { who, watchWho } = createPerson(readWho, watchSession);
 

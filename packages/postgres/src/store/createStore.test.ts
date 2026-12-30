@@ -273,8 +273,8 @@ describe("what is wrong is said where the store is made", () => {
   });
 
   test("a patience that is none", () => {
-    expect(() => createWith({}, { patience: "0.5s" })).toThrow(
-      '"0.5s" is no patience. Write whole seconds: "5s".',
+    expect(() => createWith({}, { patience: "0s" })).toThrow(
+      '"0s" is no patience. Write it like "5s", at most 24 days.',
     );
   });
 });

@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 import { readNumber } from "src/command/readNumber";
-import { readSeconds } from "src/command/readSeconds";
+import { readDuration } from "src/command/readDuration";
 import type { Order } from "src/command/types/Order";
 
 /** What each command takes beside `--help`. */
@@ -102,10 +102,10 @@ export const readOrder = (given: string[]): Order => {
       sizes: {
         only,
         turns: readNumber("turns", values.turns, whole),
-        lasts: readSeconds("lasts", values.lasts),
+        lasts: readDuration("lasts", values.lasts),
         loss: readNumber("loss", values.loss, { least: 0, most: 0.9 }),
         seed: readNumber("seed", values.seed, { least: 0, isWhole: true }),
-        patience: readSeconds("patience", values.patience),
+        patience: readDuration("patience", values.patience),
       },
     };
   }

@@ -140,6 +140,12 @@ query({
 
 // Guards and their options.
 
+within("500ms");
+within("1.5m");
+
+// @ts-expect-error a time without a unit
+within("5");
+
 // @ts-expect-error a limit without a time
 limit("5");
 

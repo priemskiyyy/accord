@@ -180,11 +180,8 @@ describe("accord stress", () => {
     ["--turns=1.5", '--turns takes a whole number, 1 or more, and not "1.5".'],
     ["--turns=1e3", '--turns takes a whole number, 1 or more, and not "1e3".'],
     ["--loss=1", '--loss takes a number, 0 to 0.9, and not "1".'],
-    ["--lasts=30", '--lasts takes whole seconds, such as 30s, and not "30".'],
-    [
-      "--patience=0s",
-      '--patience takes whole seconds, such as 30s, and not "0s".',
-    ],
+    ["--lasts=30", '--lasts takes a time, such as 30s, and not "30".'],
+    ["--patience=0s", '--patience takes a time, such as 30s, and not "0s".'],
     ["--force", '"stress" takes no --force.'],
   ])("refuses %s", async (option, message) => {
     const { code, said } = await project.run("stress", option);

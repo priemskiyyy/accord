@@ -1,7 +1,7 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { Effect } from "effect";
 import type { EffectNext } from "src/effect/types/EffectNext";
-import { parseSeconds } from "src/guards/parseSeconds";
-import type { Seconds } from "src/guards/types/Seconds";
+import { parseDuration } from "src/guards/parseDuration";
 import type { Answered } from "src/server/types/Answered";
 import type { Nothing } from "src/server/types/internal/Nothing";
 
@@ -14,10 +14,10 @@ import type { Nothing } from "src/server/types/internal/Nothing";
  * ```
  */
 export const inTime = (
-  { options }: { options: Seconds },
+  { options }: { options: Duration },
   next: EffectNext<Nothing>,
 ): Effect.Effect<Answered, { status: "tookTooLong" }> => {
-  const long = parseSeconds(options);
+  const long = parseDuration(options);
 
   if (long === null) {
     return Effect.die(new Error(`Accord: "${options}" is no time.`));

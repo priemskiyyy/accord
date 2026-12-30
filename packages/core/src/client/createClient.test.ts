@@ -646,8 +646,8 @@ describe("what breaks in the app itself", () => {
   });
 
   test("is a wrong patience, said where it is written", () => {
-    expect(() => createPlain({ patience: "0.5s" })).toThrow(
-      'Accord: "0.5s" is no patience. Write whole seconds: "30s".',
+    expect(() => createPlain({ patience: "25d" })).toThrow(
+      'Accord: "25d" is no patience. Write it like "30s", at most 24 days.',
     );
   });
 });
