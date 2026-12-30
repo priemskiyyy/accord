@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/accord-d1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Accord's `once` and `limit` on Cloudflare D1. The answer is saved in the same batch as your work.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/accord": ">=0.2.0 <0.3"
+    "@priemskiyyy/accord": ">=0.3.0 <0.4"
   },
   "devDependencies": {
     "@priemskiyyy/accord": "workspace:*",
