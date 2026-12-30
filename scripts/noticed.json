@@ -210,5 +210,7 @@
   "d1: the writes of one work are saved one by one": "packages/d1/src/d1.test.ts > twelve at the same moment are one, also when they reach two servers",
   "d1: a transaction that is over takes more": "packages/d1/src/d1.test.ts > work that goes on after its answer writes nothing any more, and hears so",
   "d1: whoever was slower gives up at once": "packages/d1/src/stress.test.ts > an app on D1 holds, whatever comes at the same moment",
-  "d1: a check asks for the opposite": "packages/d1/src/d1.test.ts > the first is done, and the second hears the same"
+  "d1: a check asks for the opposite": "packages/d1/src/d1.test.ts > the first is done, and the second hears the same",
+  "contract: a time that no timer can wait for is taken": "packages/core/src/contract/contract.test.ts > times > 25d",
+  "contract: no time at all is taken for a time": "packages/core/src/contract/contract.test.ts > times > 0s"
 }
