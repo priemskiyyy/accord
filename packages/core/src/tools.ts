@@ -11,6 +11,6 @@ export { list } from "src/contract/utils/list";
 export { nameGuard } from "src/contract/utils/nameGuard";
 export { toJsonSchema } from "src/contract/zod/toJsonSchema";
 export { toShape } from "src/contract/zod/toShape";
-export { parseSeconds } from "src/guards/parseSeconds";
+export { parseDuration } from "src/guards/parseDuration";
 export type { Shape } from "src/contract/shape/types/Shape";
 export type { ShapeOf } from "src/contract/shape/types/ShapeOf";

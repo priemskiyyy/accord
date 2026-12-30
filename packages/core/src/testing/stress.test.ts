@@ -437,7 +437,7 @@ test("each device does something else", async () => {
 
 test("a patience that is none is a mistake", async () => {
   await expect(run({ options: { patience: "0s" } })).rejects.toThrow(
-    'Accord: "0s" is no patience. Write whole seconds: "30s".',
+    'Accord: "0s" is no patience. Write it like "30s", at most 24 days.',
   );
 });
 

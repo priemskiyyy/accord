@@ -129,11 +129,13 @@ const areas = {
     message: "The contract depends on Zod, and on nothing else.",
   },
   guards: {
-    allowed: "^(src\\u002F(contract|guards)\\u002F|zod$)",
+    allowed:
+      "^(src\\u002F(contract|guards)\\u002F|zod$|@priemskiyyy\\u002Fnoon$)",
     message: "The guards depend on the contract.",
   },
   server: {
-    allowed: "^src\\u002F(contract|guards|server)(\\u002F|$)",
+    allowed:
+      "^(src\\u002F(contract|guards|server)(\\u002F|$)|@priemskiyyy\\u002Fnoon$)",
     message: "The server depends on the contract and on the guards.",
   },
   hono: {
@@ -141,11 +143,13 @@ const areas = {
     message: "This entry depends on Hono and on the server.",
   },
   effect: {
-    allowed: "^(src\\u002F(contract|guards|server|effect)(\\u002F|$)|effect$)",
+    allowed:
+      "^(src\\u002F(contract|guards|server|effect)(\\u002F|$)|effect$|@priemskiyyy\\u002Fnoon$)",
     message: "This entry depends on Effect and on the server.",
   },
   client: {
-    allowed: "^src\\u002F(contract|guards|client)(\\u002F|$)",
+    allowed:
+      "^(src\\u002F(contract|guards|client)(\\u002F|$)|@priemskiyyy\\u002Fnoon$)",
     message:
       "The client depends on the contract and the guards, and never on the server.",
   },
@@ -159,7 +163,8 @@ const areas = {
     message: "The hooks depend on React, TanStack Query and the client.",
   },
   testing: {
-    allowed: "^src\\u002F(contract|guards|server|client|testing)(\\u002F|$)",
+    allowed:
+      "^(src\\u002F(contract|guards|server|client|testing)(\\u002F|$)|@priemskiyyy\\u002Fnoon$)",
     message:
       "The tools for tests depend on the contract, the server and the client.",
   },

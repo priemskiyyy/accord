@@ -2,6 +2,13 @@
 
 [RELEASING.md](RELEASING.md) has the steps.
 
+## Unreleased
+
+- **Breaking:** a time is a `Duration` of [Noon](https://github.com/priemskiyyy/noon) and no longer only whole seconds. `within("500ms")`, `patience: "2m"` and `accord stress --lasts 5m` work now, and every `"5s"` stays as it is.
+  - The type `Seconds` in `@priemskiyyy/accord/guards` is gone. Write `Duration`, which the same entry exports.
+  - `parseSeconds` in `@priemskiyyy/accord/tools` is `parseDuration`.
+- More than 24 days is an error, because a timer cannot wait that long. `"30000000s"` was taken before, and the wait was over at once.
+
 ## @priemskiyyy/accord 0.2.0 - 2026-12-30
 
 **Release your server before any app that uses `createKey`.** A server with 0.1.0 answers `invalid` to a key that is no UUID. An app without `createKey` sends a UUID as before, so it fits both, and so does every app with 0.1.0.

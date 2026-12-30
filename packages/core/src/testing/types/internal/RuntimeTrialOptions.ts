@@ -1,4 +1,4 @@
-import type { Seconds } from "src/guards/types/Seconds";
+import type { Duration } from "@priemskiyyy/noon";
 import type { RuntimeSamples } from "src/testing/attack/types/RuntimeSamples";
 import type { RuntimeCreate } from "src/testing/types/internal/RuntimeCreate";
 import type { World } from "src/testing/types/World";
@@ -14,8 +14,8 @@ export type RuntimeTrialOptions = {
   only?: string[] | undefined;
   devices?: number | undefined;
   turns?: number | undefined;
-  lasts?: Seconds | undefined;
+  lasts?: Duration | undefined;
   loss?: number | undefined;
   seed?: number | undefined;
-  patience?: Seconds | undefined;
+  patience?: Duration | undefined;
 };

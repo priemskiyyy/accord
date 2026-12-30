@@ -5,7 +5,7 @@ import { isNewer } from "src/contract/utils/isNewer";
 import { list } from "src/contract/utils/list";
 import { touches } from "src/contract/utils/touches";
 import { parseRate } from "src/guards/parseRate";
-import { parseSeconds } from "src/guards/parseSeconds";
+import { parseDuration } from "src/guards/parseDuration";
 import { anyone, failure, guard, open, pages, query, request } from "src/index";
 import {
   api,
@@ -199,17 +199,22 @@ describe("times", () => {
 
   test.each([
     ["5s", 5_000],
-    ["0.5s", null],
+    ["0.5s", 500],
+    ["2m", 120_000],
+    ["24d", 2_073_600_000],
     ["0s", null],
+    ["25d", null],
+    ["-5s", null],
     ["5", null],
     ["soon", null],
+    [undefined, null],
   ])("%s", (text, long) => {
-    expect(parseSeconds(text)).toBe(long);
+    expect(parseDuration(text)).toBe(long);
   });
 
   test("one that compiles and is none is refused where it is written", () => {
     expect(() => limit("1.5 per day")).toThrow("such as `60 per minute`");
-    expect(() => within("0.5s")).toThrow("such as `5s`");
+    expect(() => within("25d")).toThrow("such as `5s`");
   });
 });
 

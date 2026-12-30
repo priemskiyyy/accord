@@ -117,6 +117,18 @@
       "file": "packages/core/src/contract/zod/nameTransform.ts",
       "before": "change.length < 2",
       "after": "change.length < 9"
+    },
+    {
+      "name": "a time that no timer can wait for is taken",
+      "file": "packages/core/src/guards/parseDuration.ts",
+      "before": " || long > LONGEST",
+      "after": ""
+    },
+    {
+      "name": "no time at all is taken for a time",
+      "file": "packages/core/src/guards/parseDuration.ts",
+      "before": "long === 0 || ",
+      "after": ""
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { isDone, readKept } from "@priemskiyyy/accord/server";
 import type { Kept, Store } from "@priemskiyyy/accord/server";
-import { parseSeconds } from "@priemskiyyy/accord/tools";
+import { parseDuration } from "@priemskiyyy/accord/tools";
 import { claimKey } from "src/store/claimKey";
 import { countOne } from "src/store/countOne";
 import { expectOwn } from "src/store/expectOwn";
@@ -22,11 +22,11 @@ export const createStore = <Tx extends object>(
   { client, connections }: { client: object; connections: number | undefined },
   { patience = "5s", atOnce }: StoreOptions,
 ): Store<Tx> => {
-  const long = parseSeconds(patience);
+  const long = parseDuration(patience);
 
   if (long === null) {
     throw new Error(
-      `Accord: "${patience}" is no patience. Write whole seconds: "5s".`,
+      `Accord: "${patience}" is no patience. Write it like "5s", at most 24 days.`,
     );
   }
 
