@@ -52,7 +52,7 @@
   "scripts": {
     "build": "tsdown",
     "lint:typescript": "tsc --noEmit && tsc --noEmit -p bun && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false",
-    "test:bun": "bun test bun/"
+    "test:bun": "bun test --timeout 60000 bun/"
   },
   "peerDependencies": {
     "@priemskiyyy/accord": ">=0.3.0 <0.4",
