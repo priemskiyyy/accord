@@ -2,22 +2,22 @@
 
 [RELEASING.md](RELEASING.md) has the steps.
 
-## @priemskiyyy/accord 0.3.0 - 2026-12-30
+## @priemskiyyy/accord 0.3.0 - 2026-12-31
 
 - **Breaking:** a time is a `Duration` of [Noon](https://github.com/priemskiyyy/noon) and no longer only whole seconds. `within("500ms")` and `patience: "2m"` work now, and every `"5s"` stays as it is. An app and a server with 0.2.0 and 0.3.0 fit each other.
   - The type `Seconds` in `@priemskiyyy/accord/guards` is gone. Write `Duration`, which the same entry exports.
   - `parseSeconds` in `@priemskiyyy/accord/tools` is `parseDuration`.
 - More than 24 days is an error, because a timer cannot wait that long. `"30000000s"` was taken before, and the wait was over at once.
 
-## @priemskiyyy/accord-cli 0.3.0 - 2026-12-30
+## @priemskiyyy/accord-cli 0.3.0 - 2026-12-31
 
 - `accord stress` takes any duration for `--lasts` and `--patience`, such as `--lasts=5m`. It asks for Accord 0.3.
 
-## @priemskiyyy/accord-postgres 0.3.0 - 2026-12-30
+## @priemskiyyy/accord-postgres 0.3.0 - 2026-12-31
 
 - `patience` takes any duration, such as `"500ms"`. It asks for Accord 0.3.
 
-## @priemskiyyy/accord-d1 0.3.0 - 2026-12-30
+## @priemskiyyy/accord-d1 0.3.0 - 2026-12-31
 
 - No code changed. It asks for Accord 0.3.
 
