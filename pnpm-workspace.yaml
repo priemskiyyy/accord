@@ -23,3 +23,4 @@ overrides:
   # VitePress 1 asks for Vite 5, which gets no more repairs. This is only about the docs.
   vitepress>vite: 6.4.6
   "@expo/fingerprint>minimatch": 11.0.8
+  miniflare>ws: ^8.23.4
