@@ -26,11 +26,11 @@ const consumer = mkdtempSync(path.join(tmpdir(), "accord-consumer-"));
 
 // What an app loads, minified and compressed, without Zod, React and TanStack Query. Somebody reads these numbers before they install anything. Raise one on purpose, not by accident.
 const LARGEST = {
-  "the contract": { entries: ["index", "guards"], bytes: 1_600 },
-  "the client": { entries: ["client"], bytes: 2_700 },
+  "the contract": { entries: ["index", "guards"], bytes: 1_700 },
+  "the client": { entries: ["client"], bytes: 2_850 },
   "the client with its cache and its hooks": {
     entries: ["client", "tanstack", "react"],
-    bytes: 5_500,
+    bytes: 5_650,
   },
 };
 

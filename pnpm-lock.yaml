@@ -233,8 +233,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@priemskiyyy/noon':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@tanstack/react-query':
         specifier: 5.108.9
         version: 5.108.9(@types/react@19.3.4)(react@19.3.0)
@@ -1733,8 +1733,8 @@ packages:
   '@priemskiyyy/faux@0.1.0':
     resolution: {integrity: sha512-wPbYjtWaZlzCf2R6GYEqbwSt3bPOsZCMNx1pVpfPwwsaCsG0zxR34wRtEPdCsDL0Yw35gyp+zcALYUvSR0BMrA==}
 
-  '@priemskiyyy/noon@0.1.0':
-    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
+  '@priemskiyyy/noon@0.1.1':
+    resolution: {integrity: sha512-MCFaLB9t1GG/hC9xqoMhZSMyiQkGmYKXnfRGpyvoSiNbDOLHqJ6KPdG37vXRAKgOC/RQ4q8zJ5b3uZTPvkBWug==}
 
   '@publint/pack@0.1.7':
     resolution: {integrity: sha512-4EDEmvxWtgsCnnVeBvtFIFZtUhPPt1+bA9JrSwU4Sa//6oKtzCSlGGXYJr44OD9aGISymbieJ4mCKHUygUDU+g==}
@@ -7367,7 +7367,7 @@ snapshots:
 
   '@priemskiyyy/faux@0.1.0': {}
 
-  '@priemskiyyy/noon@0.1.0': {}
+  '@priemskiyyy/noon@0.1.1': {}
 
   '@publint/pack@0.1.7':
     dependencies:
